@@ -274,7 +274,7 @@ function buildWidgetContent(options = {}, existingChatPanel = null, branchHandle
   sidebarFaviconBtn.setAttribute("aria-label", "توسيع الشريط الجانبي");
   sidebarFaviconBtn.title = "توسيع الشريط الجانبي";
   sidebarFaviconBtn.innerHTML =
-    '<img src="/assets/images/el-bash-mebasmag--no-bg.png" alt="الباشــمبصمج" class="ai-agent-sidebar-favicon-img">' +
+    '<img src="/assets/images/ai-agent.png" alt="الباشــمبصمج" class="ai-agent-sidebar-favicon-img">' +
     SIDEBAR_EXPAND_HOVER_ICON_SVG;
 
   // (2) Expanded header: full logo/name + (3) the collapse button —
@@ -285,7 +285,7 @@ function buildWidgetContent(options = {}, existingChatPanel = null, branchHandle
   const sidebarBrand = document.createElement("div");
   sidebarBrand.className = "ai-agent-sidebar-brand";
   sidebarBrand.innerHTML =
-    '<img src="/assets/images/el-bash-mebasmag--no-bg.png" alt="" class="ai-agent-sidebar-brand-img">';
+    '<img src="/assets/images/ai-agent.png" alt="" class="ai-agent-sidebar-brand-img">';
 
   // Collapse button: two icon siblings (default "panel-left" / hover
   // "panel-left-open" — same lucide icons and same crossfade mechanism
@@ -822,7 +822,7 @@ export function openAIAgentModal(options, fab) {
 
   const win = createAgentWindow({
     title: "الباشــمبصمج",
-    logoSrc: "/assets/images/el-bash-mebasmag--no-bg.png",
+    logoSrc: "/assets/images/ai-agent.png",
     toggleHtml: EXPAND_ICONS_HTML,
     content: card,
     onToggleSidebar: toggleMobileSidebar,
@@ -919,7 +919,7 @@ export function createAIAgentFab(options = {}) {
   fab.className = "ai-agent-fab";
   fab.setAttribute("aria-label", "افتح الباشــمبصمج");
   fab.title = "الباشــمبصمج";
-  fab.innerHTML = `<img src="/assets/images/el-bash-mebasmag--no-bg.png" alt="" class="ai-agent-fab-logo" aria-hidden="true">`;
+  fab.innerHTML = `<img src="/assets/images/ai-agent.png" alt="" class="ai-agent-fab-logo" aria-hidden="true">`;
   fab.addEventListener("click", () => openAIAgentModal(options, fab));
   return fab;
 }

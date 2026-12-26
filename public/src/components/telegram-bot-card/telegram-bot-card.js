@@ -196,7 +196,7 @@ export function createTelegramBotCard(options = {}) {
     <div class="tg-bot-glow" aria-hidden="true"></div>
     <div class="tg-bot-header">
       <div class="tg-bot-avatar-wrap">
-        <img src="/assets/images/el-bash-mebasmag--no-bg.png" alt="الباشــمبصمج" class="tg-bot-avatar" width="56" height="56" loading="lazy">
+        <img src="/assets/images/ai-agent.png" alt="الباشــمبصمج" class="tg-bot-avatar" width="56" height="56" loading="lazy">
         <span class="tg-bot-badge-icon" title="بوت رسمي موثق" role="img" aria-label="بوت رسمي موثق">${VERIFIED_ICON}</span>
       </div>
       <div class="tg-bot-identity">

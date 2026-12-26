@@ -22,7 +22,7 @@ export function createAIAgentFab(options = {}) {
   fab.className = "ai-agent-fab";
   fab.setAttribute("aria-label", "افتح الباشــمبصمج");
   fab.title = "الباشــمبصمج";
-  fab.innerHTML = `<img src="/assets/images/el-bash-mebasmag--no-bg.png" alt="" class="ai-agent-fab-logo" aria-hidden="true">`;
+  fab.innerHTML = `<img src="/assets/images/ai-agent.png" alt="" class="ai-agent-fab-logo" aria-hidden="true">`;
   const warm = () => { loadAgent().catch(() => {}); };
   fab.addEventListener("pointerenter", warm, { once: true });
   fab.addEventListener("focus", warm, { once: true });
