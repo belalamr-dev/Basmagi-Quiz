@@ -10,6 +10,7 @@ const requestLog = new Map(); // ip -> [timestamps]
 const DEFAULT_RATE_WINDOW_MS = 60_000; // per minute
 const PRUNE_THRESHOLD = 500;
 const UPSTASH_TIMEOUT_MS = 1500;
+let warnedNoUpstash = false;
 
 function pruneExpired(log, now, windowMs) {
   for (const [key, timestamps] of log) {
@@ -57,6 +58,10 @@ export async function isRateLimitedAsync(key, limit, windowMs = DEFAULT_RATE_WIN
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) {
+    if (process.env.VERCEL_ENV === "production" && !warnedNoUpstash) {
+      warnedNoUpstash = true;
+      console.warn("[rateLimit] Upstash is not configured: limits are per serverless instance only.");
+    }
     return isRateLimited(key, limit, requestLog, windowMs);
   }
 

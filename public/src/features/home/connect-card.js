@@ -32,6 +32,7 @@ export function createConnectHint() {
   const copyBtn = el.querySelector(".connect-hint__copy");
   copyBtn.addEventListener("click", async () => {
     const ok = await copyText(MCP_URL);
+    if (ok) window.basmagiEvent?.("mcp_copy");
     copyBtn.textContent = ok ? "تم النسخ" : "انسخ يدوياً";
     setTimeout(() => { copyBtn.textContent = "نسخ"; }, 2000);
   });

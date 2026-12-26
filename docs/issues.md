@@ -11,7 +11,6 @@ Issues in here have to be studies and tested well, then turned into a plan, befo
 
 ### AI Agent
 * ai-agent-chat.js is very large. Splitting tool dispatch out of it would be a natural first step, alongside the registry.
-* Spaced review on the home page, using the quiz history and mistakes you already store: "5 questions due today".
 
 ### Documents Pages
 `basmagi-quiz.vercel.app/docs` and the others.
