@@ -1,0 +1,129 @@
+diff -ruN proj/docs-src/shells/_head.html proj2/docs-src/shells/_head.html
+--- proj/docs-src/shells/_head.html	2026-12-26 19:35:21.889626698 +0000
++++ proj2/docs-src/shells/_head.html	2026-12-26 19:41:06.855178871 +0000
+@@ -44,5 +44,6 @@
+         rel="stylesheet" />
+     <link rel="stylesheet" href="src/styles/themes.css" />
+     <link rel="stylesheet" href="src/components/side-menu/side-menu.css" />
++    <link rel="stylesheet" href="src/components/notifications/notifications.css" />
+     <link rel="stylesheet" href="src/features/documents/documents.css" />
+ {{{extraStyles}}}{{{jsonLd}}}
+diff -ruN proj/public/docs.html proj2/public/docs.html
+--- proj/public/docs.html	2026-12-26 19:35:21.894895300 +0000
++++ proj2/public/docs.html	2026-12-26 19:41:06.901154691 +0000
+@@ -49,6 +49,7 @@
+         rel="stylesheet" />
+     <link rel="stylesheet" href="src/styles/themes.css" />
+     <link rel="stylesheet" href="src/components/side-menu/side-menu.css" />
++    <link rel="stylesheet" href="src/components/notifications/notifications.css" />
+     <link rel="stylesheet" href="src/features/documents/documents.css" />
+     <link rel="stylesheet" href="src/features/documents/doc-hub.css" />
+ 
+diff -ruN proj/public/how-to-connect-mcp.html proj2/public/how-to-connect-mcp.html
+--- proj/public/how-to-connect-mcp.html	2026-12-26 19:35:21.894973232 +0000
++++ proj2/public/how-to-connect-mcp.html	2026-12-26 19:41:06.905154691 +0000
+@@ -49,8 +49,8 @@
+         rel="stylesheet" />
+     <link rel="stylesheet" href="src/styles/themes.css" />
+     <link rel="stylesheet" href="src/components/side-menu/side-menu.css" />
+-    <link rel="stylesheet" href="src/features/documents/documents.css" />
+     <link rel="stylesheet" href="src/components/notifications/notifications.css" />
++    <link rel="stylesheet" href="src/features/documents/documents.css" />
+     <link rel="stylesheet" href="src/components/telegram-bot-card/telegram-bot-card.css" />
+     <link rel="stylesheet" href="src/features/documents/doc-steps.css" />
+     <script type="application/ld+json">
+diff -ruN proj/public/how-to-create-content.html proj2/public/how-to-create-content.html
+--- proj/public/how-to-create-content.html	2026-12-26 19:35:21.895023918 +0000
++++ proj2/public/how-to-create-content.html	2026-12-26 19:41:06.909154692 +0000
+@@ -49,6 +49,7 @@
+         rel="stylesheet" />
+     <link rel="stylesheet" href="src/styles/themes.css" />
+     <link rel="stylesheet" href="src/components/side-menu/side-menu.css" />
++    <link rel="stylesheet" href="src/components/notifications/notifications.css" />
+     <link rel="stylesheet" href="src/features/documents/documents.css" />
+     <script type="application/ld+json">
+ {
+diff -ruN proj/public/how-to-upload-content.html proj2/public/how-to-upload-content.html
+--- proj/public/how-to-upload-content.html	2026-12-26 19:35:21.895041490 +0000
++++ proj2/public/how-to-upload-content.html	2026-12-26 19:41:06.909154692 +0000
+@@ -49,6 +49,7 @@
+         rel="stylesheet" />
+     <link rel="stylesheet" href="src/styles/themes.css" />
+     <link rel="stylesheet" href="src/components/side-menu/side-menu.css" />
++    <link rel="stylesheet" href="src/components/notifications/notifications.css" />
+     <link rel="stylesheet" href="src/features/documents/documents.css" />
+     <script type="application/ld+json">
+ {
+diff -ruN proj/public/how-to-use-ai-agent.html proj2/public/how-to-use-ai-agent.html
+--- proj/public/how-to-use-ai-agent.html	2026-12-26 19:35:21.895057990 +0000
++++ proj2/public/how-to-use-ai-agent.html	2026-12-26 19:41:06.909154692 +0000
+@@ -49,8 +49,8 @@
+         rel="stylesheet" />
+     <link rel="stylesheet" href="src/styles/themes.css" />
+     <link rel="stylesheet" href="src/components/side-menu/side-menu.css" />
+-    <link rel="stylesheet" href="src/features/documents/documents.css" />
+     <link rel="stylesheet" href="src/components/notifications/notifications.css" />
++    <link rel="stylesheet" href="src/features/documents/documents.css" />
+     <link rel="stylesheet" href="src/components/telegram-bot-card/telegram-bot-card.css" />
+     <script type="application/ld+json">
+ {
+diff -ruN proj/public/privacy-policy.html proj2/public/privacy-policy.html
+--- proj/public/privacy-policy.html	2026-12-26 19:35:21.895284518 +0000
++++ proj2/public/privacy-policy.html	2026-12-26 19:41:06.913154692 +0000
+@@ -49,6 +49,7 @@
+         rel="stylesheet" />
+     <link rel="stylesheet" href="src/styles/themes.css" />
+     <link rel="stylesheet" href="src/components/side-menu/side-menu.css" />
++    <link rel="stylesheet" href="src/components/notifications/notifications.css" />
+     <link rel="stylesheet" href="src/features/documents/documents.css" />
+ 
+ </head>
+diff -ruN proj/public/service-worker.js proj2/public/service-worker.js
+--- proj/public/service-worker.js	2026-12-26 19:35:21.945817837 +0000
++++ proj2/public/service-worker.js	2026-12-26 19:41:06.855932819 +0000
+@@ -21,7 +21,7 @@
+ //    users who have local content, or users who installed the C++ Instant Compiler. The C++ runtime is
+ //    cached only for the last group.
+ 
+-const CACHE_VERSION = "basmagi-v10.5.1";
++const CACHE_VERSION = "basmagi-v10.5.2";
+ const OFFLINE_CACHE = `${CACHE_VERSION}-offline`;
+ const CACHE_PREFIX = "basmagi-v"; // only caches with this prefix belong to the service worker and may be pruned
+ // Owned by the C++ runtime (runtimes/cpp/src/wasm-cache.ts): the ~60 MB Instant Compiler. NEVER delete it.
+diff -ruN proj/public/src/features/documents/documents.css proj2/public/src/features/documents/documents.css
+--- proj/public/src/features/documents/documents.css	2026-12-26 19:35:21.898147145 +0000
++++ proj2/public/src/features/documents/documents.css	2026-12-26 19:41:06.855733942 +0000
+@@ -121,6 +121,11 @@
+     transition: transform 0.1s linear;
+ }
+ 
++/* The white fill vanishes on the light page: use the brand colour there. */
++html[data-theme="light"] .top-bar-fill {
++    background: var(--color-primary);
++}
++
+ html[dir="ltr"] .top-bar-fill {
+     transform-origin: left center;
+ }
+diff -ruN proj/public/terms-of-service.html proj2/public/terms-of-service.html
+--- proj/public/terms-of-service.html	2026-12-26 19:35:21.902578838 +0000
++++ proj2/public/terms-of-service.html	2026-12-26 19:41:06.913154692 +0000
+@@ -49,6 +49,7 @@
+         rel="stylesheet" />
+     <link rel="stylesheet" href="src/styles/themes.css" />
+     <link rel="stylesheet" href="src/components/side-menu/side-menu.css" />
++    <link rel="stylesheet" href="src/components/notifications/notifications.css" />
+     <link rel="stylesheet" href="src/features/documents/documents.css" />
+ 
+ </head>
+diff -ruN proj/scripts/build-docs.mjs proj2/scripts/build-docs.mjs
+--- proj/scripts/build-docs.mjs	2026-12-26 19:35:21.904683736 +0000
++++ proj2/scripts/build-docs.mjs	2026-12-26 19:41:06.855425977 +0000
+@@ -26,6 +26,7 @@
+ const BASE_STYLES = new Set([
+   "src/styles/themes.css",
+   "src/components/side-menu/side-menu.css",
++  "src/components/notifications/notifications.css",
+   "src/features/documents/documents.css",
+ ]);
+ 

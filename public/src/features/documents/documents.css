@@ -121,6 +121,11 @@ body.sidebar-expanded .top-bar {
     transition: transform 0.1s linear;
 }
 
+/* The white fill vanishes on the light page: use the brand colour there. */
+html[data-theme="light"] .top-bar-fill {
+    background: var(--color-primary);
+}
+
 html[dir="ltr"] .top-bar-fill {
     transform-origin: left center;
 }

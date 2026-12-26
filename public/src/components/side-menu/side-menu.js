@@ -1306,7 +1306,7 @@ if (document.readyState === "loading") {
 // CHANGE USERNAME
 // ============================================================================
 import { getFromStorage, setInStorage } from "../../shared/storage-helpers.js";
-import { _prompt, _alert, showNotification } from "../notifications/notifications.js";
+import { _prompt, _alert, _confirm, showNotification } from "../notifications/notifications.js";
 import { getToken as getAdminToken } from "../../shared/adminAuth.js";
 import { cacheActiveAccountIdentity } from "../../shared/profileSync.js";
 import { getActiveIdentity } from "../../shared/adminAccounts.js";
@@ -1559,6 +1559,10 @@ function injectMobileAdminAndReportsMenuItems() {
     renderMobileAccountSwitcher();
 
     mobileAdminBtn.addEventListener("click", async () => {
+      // Easy to tap by mistake on a phone, so ask first. Cancelling leaves the sheet open.
+      const signedIn = Boolean(getAdminRoleInfo()) || isStudentSession();
+      if (!(await _confirm(signedIn ? "هل تريد تسجيل الخروج؟" : "هل تريد تسجيل الدخول؟"))) return;
+
       // Same as changeUsername: only force-close on mobile bottom-sheet mode.
       if (
         window.innerWidth <= 768 &&
