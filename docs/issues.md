@@ -15,13 +15,6 @@ Issues in here have to be studies and tested well, then turned into a plan, befo
 
 ## New Features
 
-### Surprise redeign before the final
-
-I want to design something special on the home page before the final exams, since it's about to start, which means the platform will get alot of visits.
-
-Here is what I'm thinking of:
-* A 3d Object in the main page that is inspired by the favicon of the platform, which is a bulb with a question mark inside, meaning it actually works well with final exams. But I need to design the 3d element separatly and test many of them.
-
 ### Documents Pages
 `basmagi-quiz.vercel.app/docs` and the others.
 

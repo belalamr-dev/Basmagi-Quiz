@@ -13,7 +13,6 @@ Run `npm run map` to regenerate this file.
 منصة إمتحانات بصمجي/
 ├── _config.yml
 ├── CHANGELOG.md
-├── fix-docs-styles.patch
 ├── LICENSE
 ├── package-lock.json
 ├── package.json
@@ -107,7 +106,7 @@ Run `npm run map` to regenerate this file.
 │   ├── upload-quiz.js
 │   └── user-profile.js
 │
-├── docs/ [41.56 KB, 996 LOC]
+├── docs/ [41.1 KB, 989 LOC]
 │   ├── plans/ [1.49 KB, 17 LOC]
 │   │   ├── ai-agent-on-quiz-page-prompt.md
 │   │   └── Cpp-runtime-PLAN_remaining.md
@@ -135,7 +134,7 @@ Run `npm run map` to regenerate this file.
 │       ├── hub.html
 │       └── legal.html
 │
-├── public/ [224.37 MB, 206857 LOC]
+├── public/ [224.42 MB, 207694 LOC]
 │   ├── assets/ [216.34 MB, 4593 LOC]
 │   │   ├── document-pages/ [918.4 KB, 741 LOC]
 │   │   │   ├── chatGPT/ [370.92 KB, 313 LOC]
@@ -198,8 +197,9 @@ Run `npm run map` to regenerate this file.
 │   │   │   │   ├── terms-of-service-thumbnail.png
 │   │   │   │   └── thumbnail.png
 │   │   │   │
+│   │   │   ├── ai-agent.png
+│   │   │   ├── ai-agent.svg
 │   │   │   ├── developer.jpg
-│   │   │   ├── el-bash-mebasmag--no-bg.png
 │   │   │   ├── el-bash-mebasmag--no-bg1.png
 │   │   │   ├── el-bash-mebasmag--no-bg2.png
 │   │   │   ├── el-bash-mebasmag--no-bg3.png
@@ -425,7 +425,7 @@ Run `npm run map` to regenerate this file.
 │   │       ├── memfs.gz
 │   │       └── sysroot.tar.gz
 │   │
-│   ├── src/ [6.75 MB, 182285 LOC]
+│   ├── src/ [6.79 MB, 183109 LOC]
 │   │   ├── components/ [1.74 MB, 46268 LOC]
 │   │   │   ├── ai-agent/ [1.23 MB, 31031 LOC]
 │   │   │   │   ├── components/ [91.87 KB, 2219 LOC]
@@ -507,7 +507,7 @@ Run `npm run map` to regenerate this file.
 │   │   │   │   ├── side-menu.css
 │   │   │   │   └── side-menu.js
 │   │   │   │
-│   │   │   ├── telegram-bot-card/ [41.5 KB, 1320 LOC]
+│   │   │   ├── telegram-bot-card/ [41.48 KB, 1320 LOC]
 │   │   │   │   ├── qr-svg-engine.js
 │   │   │   │   ├── telegram-bot-card.css
 │   │   │   │   └── telegram-bot-card.js
@@ -516,7 +516,7 @@ Run `npm run map` to regenerate this file.
 │   │   │       ├── tooltip.css
 │   │   │       └── tooltip.js
 │   │   │
-│   │   ├── features/ [4 MB, 110459 LOC]
+│   │   ├── features/ [4.04 MB, 111283 LOC]
 │   │   │   ├── about/ [75.73 KB, 1016 LOC]
 │   │   │   │   ├── about-build.css
 │   │   │   │   ├── about-chat.css
@@ -573,7 +573,7 @@ Run `npm run map` to regenerate this file.
 │   │   │   │   ├── export-to-quiz.js
 │   │   │   │   └── export-to-word.js
 │   │   │   │
-│   │   │   ├── home/ [1.31 MB, 33790 LOC]
+│   │   │   ├── home/ [1.35 MB, 34614 LOC]
 │   │   │   │   ├── admin-bulk-model.js
 │   │   │   │   ├── admin-bulk-move.js
 │   │   │   │   ├── admin-icons.js
@@ -582,7 +582,9 @@ Run `npm run map` to regenerate this file.
 │   │   │   │   ├── adminUpload.js
 │   │   │   │   ├── ai-prompts.js
 │   │   │   │   ├── app-state.js
+│   │   │   │   ├── brain3d.js
 │   │   │   │   ├── breadcrumb.js
+│   │   │   │   ├── bulb3d.js
 │   │   │   │   ├── card-context-menu.js
 │   │   │   │   ├── cards-v2.css
 │   │   │   │   ├── category-view.js
@@ -612,6 +614,8 @@ Run `npm run map` to regenerate this file.
 │   │   │   │   ├── folder-card.css
 │   │   │   │   ├── folder-counts.js
 │   │   │   │   ├── folder-info-modal.js
+│   │   │   │   ├── header-brain.js
+│   │   │   │   ├── header-bulb.js
 │   │   │   │   ├── hive-tokens.css
 │   │   │   │   ├── hive.css
 │   │   │   │   ├── icons.js
@@ -1477,15 +1481,15 @@ Run `npm run map` to regenerate this file.
 
 | Directory | Lines of Code |
 |-----------|---------------|
-| `public` | 206857 |
+| `public` | 207694 |
 | `runtimes` | 25248 |
 | `api` | 23865 |
 | `supabase` | 20182 |
 | `tests` | 16578 |
 | `scripts` | 10306 |
-| `(root)` | 2949 |
+| `(root)` | 2824 |
 | `docs-src` | 1786 |
-| `docs` | 996 |
+| `docs` | 989 |
 
 ### Top 10 Largest Code Files
 
@@ -1497,7 +1501,7 @@ Run `npm run map` to regenerate this file.
 | `public/src/features/lesson/lesson.css` | 5054 |
 | `public/src/features/create-quiz/create-quiz.css` | 5053 |
 | `public/src/features/export-quiz/export-to-quiz.js` | 4647 |
-| `public/src/features/home/index.css` | 4033 |
+| `public/src/features/home/index.css` | 4192 |
 | `public/src/features/quiz/quiz.js` | 3923 |
 | `public/src/features/create-lesson/create-lesson.js` | 3861 |
 | `public/src/features/profile/profile.css` | 3631 |
@@ -1506,26 +1510,25 @@ Run `npm run map` to regenerate this file.
 
 | Extension | Files | Lines of Code | Size |
 |-----------|-------|---------------|------------|
-| .js | 677 | 169884 | 10.11 MB |
+| .js | 681 | 170549 | 10.15 MB |
 | .ts | 101 | 31495 | 7.93 MB |
 | .sql | 72 | 4532 | 213.04 KB |
-| .css | 71 | 63066 | 1.8 MB |
+| .css | 71 | 63225 | 1.81 MB |
 | .mjs | 55 | 7371 | 462.2 KB |
-| .html | 39 | 21803 | 1.38 MB |
+| .html | 39 | 21816 | 1.38 MB |
 | .json | 30 | 1254 | 1.67 MB |
 | .webp | 21 | 3275 | 822.16 KB |
 | .py | 18 | 1567 | 99.03 KB |
-| .md | 11 | 3465 | 180.61 KB |
+| .md | 11 | 3463 | 180.32 KB |
 | .sh | 5 | 176 | 12.96 KB |
 | .txt | 4 | 137 | 9.4 KB |
 | .xml | 2 | 23 | 1.65 KB |
-| .patch | 1 | 130 | 6.96 KB |
 | (no extension) | 1 | 22 | 1.06 KB |
 | .skill | 1 | 13 | 2.63 KB |
 | .m | 1 | 75 | 3.37 KB |
 | .toml | 1 | 438 | 16.09 KB |
 | .yml | 1 | 41 | 1.02 KB |
-| **Total** | **1112** | **308767** | **24.68 MB** |
+| **Total** | **1115** | **309472** | **24.72 MB** |
 
 ### Binary / Media Files (Physical Size)
 
@@ -1538,12 +1541,12 @@ Run `npm run map` to regenerate this file.
 | .mp4 | 16 | 72.89 MB |
 | .jpeg | 8 | 539.83 KB |
 | .pdf | 7 | 6.92 MB |
-| .svg | 4 | 23.5 KB |
+| .svg | 5 | 25.99 KB |
 | .gz | 4 | 18.17 MB |
 | .ttf | 2 | 117.53 KB |
 | .ico | 1 | 4.19 KB |
 | .gif | 1 | 13.63 KB |
-| **Total** | **212** | **211.68 MB** |
+| **Total** | **213** | **211.69 MB** |
 
-**Grand Total Files:** 1324  
-**Total Repository Size:** 236.36 MB
+**Grand Total Files:** 1328  
+**Total Repository Size:** 236.4 MB

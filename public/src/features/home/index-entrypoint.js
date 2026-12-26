@@ -24,7 +24,7 @@ import { initPWA } from "../../shared/pwa-manager.js";
 import { syncAdminSessionWithSupabase } from "./session-sync.js";
 import { initApp, restoreViewFromURL } from "./navigation.js";
 import { renderRootCategories } from "./root-view.js";
-import { renderUserContentView } from "./user-content-view.js";
+import { renderUserContentView, openHomeAgent } from "./user-content-view.js";
 import { importMcpDraftFromUrl } from "./mcp-draft-import.js";
 import { setFolderState } from "./user-content-folders.js";
 import { initCustomTooltips } from "../../components/tooltip/tooltip.js";
@@ -44,6 +44,7 @@ import { showNotification } from "../../components/notifications/notifications.j
 window.startQuiz = startQuiz;
 window.renderRootCategories = renderRootCategories;
 window.renderUserContentView = renderUserContentView;
+window.openHomeAgent = openHomeAgent; // header brain button (header-brain.js)
 window.navigateToMyContent = () => {
   setNavigationStack([]);
   setFolderState([], null);
