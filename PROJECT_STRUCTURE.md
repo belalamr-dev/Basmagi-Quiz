@@ -13,7 +13,6 @@ Run `npm run map` to regenerate this file.
 منصة إمتحانات بصمجي/
 ├── _config.yml
 ├── CHANGELOG.md
-├── header-bulb.patch
 ├── LICENSE
 ├── package-lock.json
 ├── package.json
@@ -135,7 +134,7 @@ Run `npm run map` to regenerate this file.
 │       ├── hub.html
 │       └── legal.html
 │
-├── public/ [224.39 MB, 207119 LOC]
+├── public/ [224.42 MB, 207694 LOC]
 │   ├── assets/ [216.34 MB, 4593 LOC]
 │   │   ├── document-pages/ [918.4 KB, 741 LOC]
 │   │   │   ├── chatGPT/ [370.92 KB, 313 LOC]
@@ -426,7 +425,7 @@ Run `npm run map` to regenerate this file.
 │   │       ├── memfs.gz
 │   │       └── sysroot.tar.gz
 │   │
-│   ├── src/ [6.77 MB, 182542 LOC]
+│   ├── src/ [6.79 MB, 183109 LOC]
 │   │   ├── components/ [1.74 MB, 46268 LOC]
 │   │   │   ├── ai-agent/ [1.23 MB, 31031 LOC]
 │   │   │   │   ├── components/ [91.87 KB, 2219 LOC]
@@ -517,7 +516,7 @@ Run `npm run map` to regenerate this file.
 │   │   │       ├── tooltip.css
 │   │   │       └── tooltip.js
 │   │   │
-│   │   ├── features/ [4.02 MB, 110716 LOC]
+│   │   ├── features/ [4.04 MB, 111283 LOC]
 │   │   │   ├── about/ [75.73 KB, 1016 LOC]
 │   │   │   │   ├── about-build.css
 │   │   │   │   ├── about-chat.css
@@ -574,7 +573,7 @@ Run `npm run map` to regenerate this file.
 │   │   │   │   ├── export-to-quiz.js
 │   │   │   │   └── export-to-word.js
 │   │   │   │
-│   │   │   ├── home/ [1.33 MB, 34047 LOC]
+│   │   │   ├── home/ [1.35 MB, 34614 LOC]
 │   │   │   │   ├── admin-bulk-model.js
 │   │   │   │   ├── admin-bulk-move.js
 │   │   │   │   ├── admin-icons.js
@@ -583,6 +582,7 @@ Run `npm run map` to regenerate this file.
 │   │   │   │   ├── adminUpload.js
 │   │   │   │   ├── ai-prompts.js
 │   │   │   │   ├── app-state.js
+│   │   │   │   ├── brain3d.js
 │   │   │   │   ├── breadcrumb.js
 │   │   │   │   ├── bulb3d.js
 │   │   │   │   ├── card-context-menu.js
@@ -614,6 +614,7 @@ Run `npm run map` to regenerate this file.
 │   │   │   │   ├── folder-card.css
 │   │   │   │   ├── folder-counts.js
 │   │   │   │   ├── folder-info-modal.js
+│   │   │   │   ├── header-brain.js
 │   │   │   │   ├── header-bulb.js
 │   │   │   │   ├── hive-tokens.css
 │   │   │   │   ├── hive.css
@@ -1480,13 +1481,13 @@ Run `npm run map` to regenerate this file.
 
 | Directory | Lines of Code |
 |-----------|---------------|
-| `public` | 207119 |
+| `public` | 207694 |
 | `runtimes` | 25248 |
 | `api` | 23865 |
 | `supabase` | 20182 |
 | `tests` | 16578 |
 | `scripts` | 10306 |
-| `(root)` | 3130 |
+| `(root)` | 2824 |
 | `docs-src` | 1786 |
 | `docs` | 989 |
 
@@ -1500,7 +1501,7 @@ Run `npm run map` to regenerate this file.
 | `public/src/features/lesson/lesson.css` | 5054 |
 | `public/src/features/create-quiz/create-quiz.css` | 5053 |
 | `public/src/features/export-quiz/export-to-quiz.js` | 4647 |
-| `public/src/features/home/index.css` | 4095 |
+| `public/src/features/home/index.css` | 4192 |
 | `public/src/features/quiz/quiz.js` | 3923 |
 | `public/src/features/create-lesson/create-lesson.js` | 3861 |
 | `public/src/features/profile/profile.css` | 3631 |
@@ -1509,26 +1510,25 @@ Run `npm run map` to regenerate this file.
 
 | Extension | Files | Lines of Code | Size |
 |-----------|-------|---------------|------------|
-| .js | 679 | 170079 | 10.13 MB |
+| .js | 681 | 170549 | 10.15 MB |
 | .ts | 101 | 31495 | 7.93 MB |
 | .sql | 72 | 4532 | 213.04 KB |
-| .css | 71 | 63128 | 1.8 MB |
+| .css | 71 | 63225 | 1.81 MB |
 | .mjs | 55 | 7371 | 462.2 KB |
-| .html | 39 | 21808 | 1.38 MB |
+| .html | 39 | 21816 | 1.38 MB |
 | .json | 30 | 1254 | 1.67 MB |
 | .webp | 21 | 3275 | 822.16 KB |
 | .py | 18 | 1567 | 99.03 KB |
-| .md | 11 | 3458 | 180.13 KB |
+| .md | 11 | 3463 | 180.32 KB |
 | .sh | 5 | 176 | 12.96 KB |
 | .txt | 4 | 137 | 9.4 KB |
 | .xml | 2 | 23 | 1.65 KB |
-| .patch | 1 | 311 | 21.85 KB |
 | (no extension) | 1 | 22 | 1.06 KB |
 | .skill | 1 | 13 | 2.63 KB |
 | .m | 1 | 75 | 3.37 KB |
 | .toml | 1 | 438 | 16.09 KB |
 | .yml | 1 | 41 | 1.02 KB |
-| **Total** | **1114** | **309203** | **24.71 MB** |
+| **Total** | **1115** | **309472** | **24.72 MB** |
 
 ### Binary / Media Files (Physical Size)
 
@@ -1548,5 +1548,5 @@ Run `npm run map` to regenerate this file.
 | .gif | 1 | 13.63 KB |
 | **Total** | **213** | **211.69 MB** |
 
-**Grand Total Files:** 1327  
+**Grand Total Files:** 1328  
 **Total Repository Size:** 236.4 MB

@@ -4092,11 +4092,11 @@ kbd {
   border-radius: 50%;
 }
 
-/* Overlaps the model's lower edge, so the pointer can travel to it without losing hover. */
+/* Sits just below the model; the ::before strip keeps hover while the pointer travels to it. */
 .header-brain__open {
   position: absolute;
   left: 50%;
-  bottom: -14px;
+  bottom: -30px;
   translate: -50% 0;
   white-space: nowrap;
   padding: 8px 16px;
@@ -4113,6 +4113,12 @@ kbd {
   visibility: hidden;
   transform: translateY(6px);
   transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+}
+
+.header-brain__open::before {
+  content: "";
+  position: absolute;
+  inset: -14px 0 100%;
 }
 
 .header-brain.is-open .header-brain__open,
