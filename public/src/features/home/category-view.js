@@ -394,17 +394,17 @@ function openFolderMenu(btn, courseData) {
         [
           ...selectActions(courseData),
           {
+            // تغيير العنوان.
+            label: "تغيير العنوان",
+            icon: RENAME_ICON_SVG,
+            onClick: () => renameSharedItem(courseData),
+          },
+          {
             // نقل — shared Move-Source dialog over the DB
             // courses+folders tree.
             label: "نقل",
             icon: MOVE_TO_ICON_SVG,
             onClick: () => openSharedMoveToDialog(courseData),
-          },
-          {
-            // تغيير العنوان.
-            label: "تغيير العنوان",
-            icon: RENAME_ICON_SVG,
-            onClick: () => renameSharedItem(courseData),
           },
           {
             // حذف — soft-deletes the folder + its whole subtree to the

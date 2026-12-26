@@ -451,7 +451,7 @@ function renderStep1(saved = {}) {
     `<option value="${escHtml(c)}" ${lastSaved.college === c ? "selected" : ""}>${escHtml(c)}</option>`).join("");
 
   _overlay.innerHTML = `<div class="adm-card">
-    ${hdr("رفع إلى قاعدة البيانات")}
+    ${hdr("نشر على المنصة")}
     ${stepsHTML(1)}
     <div class="adm-body">
       <p class="adm-hint">حدّد نوع المسار وموقع الامتحان في مكتبة المنصة</p>
@@ -715,7 +715,7 @@ async function renderStep2({ educationType, college, year, term }) {
   const saved = getSaved();
 
   _overlay.innerHTML = `<div class="adm-card">
-    ${hdr("رفع إلى قاعدة البيانات")}
+    ${hdr("نشر على المنصة")}
     ${stepsHTML(2)}
     <div class="adm-body">
       <p class="adm-hint">اختر المادة ومكان الامتحان داخلها</p>
@@ -835,7 +835,7 @@ function renderStep3({ educationType, college, year, term, subject, subfolder })
       <div class="adm-btns">
         <button class="adm-btn adm-btn-ghost" id="adm-s3-back">→ رجوع</button>
         <button class="adm-btn adm-btn-primary" id="adm-s3-upload">
-          ${isBatch ? `${ICON.cloud}<span>رفع ${_quizzes.length} امتحانات</span>` : `${ICON.cloud}<span>رفع الامتحان</span>`}
+          ${isBatch ? `${ICON.cloud}<span>نشر ${_quizzes.length} امتحانات</span>` : `${ICON.cloud}<span>نشر الامتحان</span>`}
         </button>
       </div>
     </div>
@@ -1043,14 +1043,14 @@ function renderFolderReviewStep(step1Vals) {
   const nonRootItems = courseItem ? items.filter((i) => i !== courseItem) : items;
 
   _overlay.innerHTML = `<div class="adm-card">
-    ${hdr("رفع مجلد إلى قاعدة البيانات")}
+    ${hdr("نشر مجلد على المنصة")}
     ${stepsHTML(2)}
     <div class="adm-body">
       <p class="adm-hint">راجع البنية قبل الرفع — سيتم إنشاء ${folderCount} مجلد/مادة ورفع ${formatItemCounts({ quizzes: quizCount, lessons: lessonCount, notebooks: notebookCount, videos: videoCount, playlists: playlistCount })}</p>
       <div id="adm-tree-holder" style="max-height:320px;overflow-y:auto;"></div>
       <div class="adm-btns">
         <button class="adm-btn adm-btn-ghost" id="adm-folder-back">→ رجوع</button>
-        <button class="adm-btn adm-btn-primary" id="adm-folder-next">${ICON.cloud}<span>رفع</span></button>
+        <button class="adm-btn adm-btn-primary" id="adm-folder-next">${ICON.cloud}<span>نشر</span></button>
       </div>
     </div>
   </div>`;
@@ -1073,7 +1073,7 @@ async function doFolderUpload({ educationType, college, year, term }) {
   const { items } = _folderTree;
 
   _overlay.innerHTML = `<div class="adm-card">
-    ${hdr("رفع مجلد إلى قاعدة البيانات")}
+    ${hdr("نشر مجلد على المنصة")}
     ${stepsHTML(3)}
     <div class="adm-body">
       <p class="adm-hint" id="adm-folder-hint"><span class="adm-spinner is-loading-anim" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-inline-end:6px;"></span>جارٍ رفع المجلد…</p>
@@ -1143,7 +1143,7 @@ function renderCourseUploadReviewStep(step1Vals) {
     : "";
 
   _overlay.innerHTML = `<div class="adm-card">
-    ${hdr("رفع المواد إلى المنصة")}
+    ${hdr("نشر المواد على المنصة")}
     ${stepsHTML(2)}
     <div class="adm-body">
       <p class="adm-hint">راجع محتويات ${courseRows.length > 1 ? "المواد" : "المادة"} قبل الرفع</p>
@@ -1151,7 +1151,7 @@ function renderCourseUploadReviewStep(step1Vals) {
       <div id="adm-tree-holder" style="max-height:320px;overflow-y:auto;"></div>
       <div class="adm-btns">
         <button class="adm-btn adm-btn-ghost" id="adm-course-back">→ رجوع</button>
-        <button class="adm-btn adm-btn-primary" id="adm-course-next">${ICON.cloud}<span>رفع</span></button>
+        <button class="adm-btn adm-btn-primary" id="adm-course-next">${ICON.cloud}<span>نشر</span></button>
       </div>
     </div>
   </div>`;
@@ -1192,7 +1192,7 @@ async function doCourseUpload({ educationType, college, year, term }) {
   const { items } = buildCourseUploadPayload(userContent, courseRows);
 
   _overlay.innerHTML = `<div class="adm-card">
-    ${hdr("رفع المواد إلى المنصة")}
+    ${hdr("نشر المواد على المنصة")}
     ${stepsHTML(3)}
     <div class="adm-body">
       <p class="adm-hint" id="adm-course-hint"><span class="adm-spinner is-loading-anim" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-inline-end:6px;"></span>جارٍ رفع ${courseRows.length > 1 ? "المواد" : "المادة"}…</p>
@@ -1257,7 +1257,7 @@ function renderFolderUploadTargetStep(step1Vals) {
   const saved = getSaved();
 
   _overlay.innerHTML = `<div class="adm-card">
-    ${hdr("رفع المجلد إلى المنصة")}
+    ${hdr("نشر المجلد على المنصة")}
     ${stepsHTML(2)}
     <div class="adm-body">
       <p class="adm-hint">اختر المادة الموجودة على المنصة التي سيُرفع المجلد داخلها</p>
@@ -1270,7 +1270,7 @@ function renderFolderUploadTargetStep(step1Vals) {
       </div>
       <p class="adm-hint" id="adm-no-target-course-hint" style="display:none;">
         لا توجد مادة مطابقة هنا بعد. أنشئ المادة أولاً من صفحة محتواي (أو ارفعها عبر
-        "رفع المادة إلى المنصة") ثم عد لرفع هذا المجلد داخلها.
+        "نشر المادة على المنصة") ثم عد لرفع هذا المجلد داخلها.
       </p>
 
       <div class="adm-field">
@@ -1354,14 +1354,14 @@ function renderFolderUploadReviewStep(step1Vals) {
     : courseName;
 
   _overlay.innerHTML = `<div class="adm-card">
-    ${hdr("رفع المجلد إلى المنصة")}
+    ${hdr("نشر المجلد على المنصة")}
     ${stepsHTML(3)}
     <div class="adm-body">
       <p class="adm-hint">راجع البنية قبل الرفع — سيتم إنشاء ${folderCount} مجلد ورفع ${formatItemCounts({ quizzes: quizCount, lessons: lessonCount, notebooks: notebookCount, videos: videoCount, playlists: playlistCount })} داخل "${escHtml(destinationLabel)}"</p>
       <div id="adm-tree-holder" style="max-height:320px;overflow-y:auto;"></div>
       <div class="adm-btns">
         <button class="adm-btn adm-btn-ghost" id="adm-folder-target-back">→ رجوع</button>
-        <button class="adm-btn adm-btn-primary" id="adm-folder-target-next">${ICON.cloud}<span>رفع</span></button>
+        <button class="adm-btn adm-btn-primary" id="adm-folder-target-next">${ICON.cloud}<span>نشر</span></button>
       </div>
     </div>
   </div>`;
@@ -1382,7 +1382,7 @@ async function doFolderUploadToExisting({ educationType, college, year, term }) 
   const { items } = buildFolderUploadPayload(userContent, folderRows, quizRows, courseName, subfolderPath, lessonRows, notebookRows, youtubeRows);
 
   _overlay.innerHTML = `<div class="adm-card">
-    ${hdr("رفع المجلد إلى المنصة")}
+    ${hdr("نشر المجلد على المنصة")}
     ${stepsHTML(4)}
     <div class="adm-body">
       <p class="adm-hint" id="adm-folder-target-hint"><span class="adm-spinner is-loading-anim" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-inline-end:6px;"></span>جارٍ رفع المجلد…</p>
@@ -1454,7 +1454,7 @@ async function doUpload({ educationType, college, subject, year, term, subfolder
   }));
 
   _overlay.innerHTML = `<div class="adm-card">
-    ${hdr(isBatch ? `رفع ${_quizzes.length} امتحانات` : "رفع الامتحان")}
+    ${hdr(isBatch ? `نشر ${_quizzes.length} امتحانات` : "نشر الامتحان")}
     ${stepsHTML(4)}
     <div class="adm-body">
       <p class="adm-hint" id="adm-s4-hint">جارٍ رفع الامتحانات…</p>
@@ -1712,7 +1712,7 @@ async function _openWizard(quizzes) {
     document.body.style.overflow = "hidden";
 
     _overlay.innerHTML = `<div class="adm-card">
-      ${hdr("رفع إلى قاعدة البيانات")}
+      ${hdr("نشر على المنصة")}
       <div class="adm-loading is-loading-anim"><span class="adm-spinner is-loading-anim"></span> جارٍ تحميل بيانات المنصة…</div>
     </div>`;
     window.__admClose = closeModal;
@@ -1756,7 +1756,7 @@ async function openModal(quiz) { await _openWizard([quiz]); }
 async function openAdminUploadModal(quizzes) { await _openWizard(Array.isArray(quizzes) ? quizzes : [quizzes]); }
 
 /**
- * Entry point for the "رفع المادة إلى المنصة" action — uploads one or
+ * Entry point for the "نشر المادة على المنصة" action — uploads one or
  * more EXISTING local courses (with everything nested inside them: folders
  * and quizzes) to the platform's top level in one wizard flow.
  * Flow: Track -> Review (+ multi-course disclaimer) -> Upload.
@@ -1791,7 +1791,7 @@ export async function openCourseUploadModal(courseRows, userContent) {
     document.body.style.overflow = "hidden";
 
     _overlay.innerHTML = `<div class="adm-card">
-      ${hdr("رفع المواد إلى المنصة")}
+      ${hdr("نشر المواد على المنصة")}
       <div class="adm-loading is-loading-anim"><span class="adm-spinner is-loading-anim"></span> جارٍ تحميل بيانات المنصة…</div>
     </div>`;
     window.__admClose = closeModal;
@@ -1819,7 +1819,7 @@ export async function openCourseUploadModal(courseRows, userContent) {
 }
 
 /**
- * Entry point for the "☁️ رفع المجلد إلى المنصة" action — uploads one or
+ * Entry point for the "☁️ نشر المجلد على المنصة" action — uploads one or
  * more EXISTING local folders (with their nested contents), plus optional
  * loose quizzes or lessons selected alongside them, into an EXISTING course already on
  * the platform.
@@ -1861,7 +1861,7 @@ export async function openFolderUploadModal({ folders, quizzes, lessons, noteboo
     document.body.style.overflow = "hidden";
 
     _overlay.innerHTML = `<div class="adm-card">
-      ${hdr("رفع المجلد إلى المنصة")}
+      ${hdr("نشر المجلد على المنصة")}
       <div class="adm-loading is-loading-anim"><span class="adm-spinner is-loading-anim"></span> جارٍ تحميل بيانات المنصة…</div>
     </div>`;
     window.__admClose = closeModal;
@@ -1923,7 +1923,7 @@ export async function openLocalFolderTreeUpload(folderTree) {
     document.body.style.overflow = "hidden";
 
     _overlay.innerHTML = `<div class="adm-card">
-      ${hdr("رفع مجلد إلى قاعدة البيانات")}
+      ${hdr("نشر مجلد على المنصة")}
       <div class="adm-loading is-loading-anim"><span class="adm-spinner is-loading-anim"></span> جارٍ تحميل بيانات المنصة…</div>
     </div>`;
     window.__admClose = closeModal;
@@ -1972,8 +1972,8 @@ export function createUploadButton(quiz) {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "exam-action-btn";
-  btn.setAttribute("aria-label", `رفع "${quiz.title}" إلى قاعدة البيانات`);
-  btn.innerHTML = `${UPLOAD_ICON_SVG}<span>رفع لقاعدة البيانات</span>`;
+  btn.setAttribute("aria-label", `نشر "${quiz.title}" على المنصة`);
+  btn.innerHTML = `${UPLOAD_ICON_SVG}<span>نشر الامتحان على المنصة</span>`;
   btn.addEventListener("click", (e) => { e.stopPropagation(); openModal(quiz); });
   return btn;
 }
@@ -1984,8 +1984,8 @@ export function createLessonUploadButton(lesson) {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "exam-action-btn";
-  btn.setAttribute("aria-label", `رفع درس "${lesson.meta?.title || "درس"}" إلى المنصة`);
-  btn.innerHTML = `${UPLOAD_ICON_SVG}<span>رفع لقاعدة البيانات</span>`;
+  btn.setAttribute("aria-label", `نشر درس "${lesson.meta?.title || "درس"}" على المنصة`);
+  btn.innerHTML = `${UPLOAD_ICON_SVG}<span>نشر الدرس على المنصة</span>`;
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
     openFolderUploadModal({ folders: [], quizzes: [], lessons: [lesson], userContent: [] });
@@ -1999,8 +1999,8 @@ export function createNotebookUploadButton(nb) {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "exam-action-btn";
-  btn.setAttribute("aria-label", `رفع دفتر "${nb.meta?.title || "دفتر"}" إلى المنصة`);
-  btn.innerHTML = `${UPLOAD_ICON_SVG}<span>رفع لقاعدة البيانات</span>`;
+  btn.setAttribute("aria-label", `نشر دفتر "${nb.meta?.title || "دفتر"}" على المنصة`);
+  btn.innerHTML = `${UPLOAD_ICON_SVG}<span>نشر الدفتر على المنصة</span>`;
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
     openFolderUploadModal({ folders: [], quizzes: [], lessons: [], notebooks: [nb], userContent: [] });
@@ -2013,8 +2013,8 @@ export function createYoutubeUploadButton(entry) {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "exam-action-btn";
-  btn.setAttribute("aria-label", `رفع "${entry?.meta?.title || "فيديو"}" إلى المنصة`);
-  btn.innerHTML = `${ICON.cloud}<span>رفع إلى المنصة</span>`;
+  btn.setAttribute("aria-label", `نشر "${entry?.meta?.title || "فيديو"}" على المنصة`);
+  btn.innerHTML = `${ICON.cloud}<span>${entry?.meta?.type === "youtube_playlist" ? "نشر القائمة على المنصة" : "نشر الفيديو على المنصة"}</span>`;
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
     openFolderUploadModal({ folders: [], quizzes: [], lessons: [], notebooks: [], youtube: [entry], userContent: [] });

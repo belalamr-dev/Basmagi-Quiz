@@ -105,9 +105,9 @@ test("documents-shell.js contains the canonical docs sidebar without duplicate /
   assert.ok(asideMatch, "<aside> block missing in sidebarMarkup");
   const aside = asideMatch[0];
 
-  // In <aside>, /docs is omitted from pinned actions because DOCS_GROUPS supplies it once in the navigation
+  // Doc pages keep the same «المزيد» menu as the app: /docs once (their page links live in the top bar)
   const docsInAside = (aside.match(/href="\/docs"/g) || []).length;
-  assert.equal(docsInAside, 0, "Doc pages <aside> must not contain pinned /docs (DOCS_GROUPS provides it once)");
+  assert.equal(docsInAside, 1, "Doc pages <aside> must contain /docs exactly once, inside «المزيد»");
 
   // In <aside>, settings link must appear exactly once in pinned actions
   const settingsInAside = (aside.match(/href="settings"/g) || []).length;
@@ -120,11 +120,9 @@ test("documents-shell.js contains the canonical docs sidebar without duplicate /
     "documents-shell.js must contain only one sidebar-pinned-actions declaration"
   );
 
-  // Verify theme-controls-section precedes docs-menu-section in documents-shell.js
-  assert.ok(
-    shellJs.includes('themeSection.insertAdjacentHTML("afterend", docsSectionHtml)'),
-    "documents-shell.js must insert docs section after theme-controls-section so theme controls sit directly under account"
-  );
+  // Doc page links live in the top bar, not in a sidebar section
+  assert.ok(shellJs.includes("mountDocsTopbar()"), "documents-shell.js must mount the docs top bar");
+  assert.ok(!shellJs.includes("docs-menu-section"), "documents-shell.js must not add doc links to the sidebar");
 });
 
 test("canonical template in scripts/partials/sidebar.html contains all expected navigation links", () => {

@@ -25,7 +25,7 @@ export const MENU_SLOTS = [
 const MANAGEMENT_SLOTS = new Set(["select", "edit", "move", "manage", "delete"]);
 
 const RULES = [
-  [/^رفع\s/, "admin-upload"],
+  [/^(رفع|نشر)\s/, "admin-upload"],
   [/^تحميل/, "primary"],
   [/نسخ إلى محتواي/, "copy-mine"],
   [/^معلومات/, "info"],

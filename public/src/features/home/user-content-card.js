@@ -11,6 +11,7 @@ import {
   hasAdminSessionHint,
 } from "../../shared/adminAuth.js";
 import { createUploadButton, createLessonUploadButton, createNotebookUploadButton, createYoutubeUploadButton } from "./adminUpload.js";
+import { openPublishRequest } from "./publish-request.js";
 import { showUserQuizDownloadPopup } from "./download-modal.js";
 import { showUserQuizInfoModal, formatDateForInfo } from "./quiz-info-modal.js";
 import { normalizeSource } from "../../components/quiz-info-modal/info-model.js";
@@ -31,6 +32,7 @@ import {
   selectItem,
   moveItemOutOfFolder,
   currentFolderId,
+  uploadItemToPlatform,
 } from "./user-content-folders.js";
 import { userProfile } from "../../shared/userProfile.js";
 import { LOCK_ICON_SVG, DOWNLOAD_ICON_SVG, EDIT_ICON_SVG, RENAME_ICON_SVG, TRASH_ICON_SVG, MOVE_TO_ICON_SVG } from "./icons.js";
@@ -85,6 +87,8 @@ export function showUserNotebookActionsOverlay(nb, triggerBtn) {
       const uploadBtn = createNotebookUploadButton(nb);
       uploadBtn.addEventListener("click", () => closeMenu());
       menu.appendChild(uploadBtn);
+    } else {
+      appendPublishRequest(menu, closeMenu);
     }
     appendSelectOption(menu, closeMenu, nbId);
     appendEditGroup(menu, closeMenu, reposition, [
@@ -140,6 +144,8 @@ export function showUserYoutubeVideoActionsOverlay(video, triggerBtn) {
       const publishBtn = createYoutubeUploadButton(video);
       publishBtn.addEventListener("click", () => closeMenu());
       menu.appendChild(publishBtn);
+    } else {
+      appendPublishRequest(menu, closeMenu);
     }
     appendSelectOption(menu, closeMenu, vid);
     appendMoveGroup(menu, closeMenu, reposition, vid);
@@ -212,6 +218,8 @@ export function showUserLessonActionsOverlay(lesson, triggerBtn) {
       const uploadBtn = createLessonUploadButton(lesson);
       uploadBtn.addEventListener("click", () => closeMenu());
       menu.appendChild(uploadBtn);
+    } else {
+      appendPublishRequest(menu, closeMenu);
     }
 
     appendSelectOption(menu, closeMenu, lessonId);
@@ -361,28 +369,9 @@ export function showUserContentActionsOverlay(quiz, triggerBtn) {
       const uploadBtn = createUploadButton(quiz);
       uploadBtn.addEventListener("click", () => closeMenu());
       menu.appendChild(uploadBtn);
+    } else {
+      appendPublishRequest(menu, closeMenu);
     }
-
-    // ── Mobile-only Download button ───────────────────────────────────────
-    // Mirrors showExamActionsOverlay's mobile download option. Hidden on
-    // desktop (≥641px) via the .mobile-only class — the card's own
-    // desktop-download-btn handles that form factor.
-    const userQuizPwd = qz(quiz, "password");
-    const downloadOpt = document.createElement("button");
-    downloadOpt.type = "button";
-    downloadOpt.className = userQuizPwd
-      ? "exam-action-btn mobile-only exam-action-btn--primary is-password-protected"
-      : "exam-action-btn mobile-only exam-action-btn--primary";
-    downloadOpt.innerHTML = userQuizPwd
-      ? `${LOCK_ICON_SVG}<span>تحميل</span>`
-      : `${DOWNLOAD_ICON_SVG}<span>تحميل</span>`;
-    if (userQuizPwd) downloadOpt.title = "هذا الامتحان محمي بكلمة مرور";
-    downloadOpt.onclick = (e) => {
-      e.stopPropagation();
-      closeMenu();
-      showUserQuizDownloadPopup(quiz);
-    };
-    menu.appendChild(downloadOpt);
 
     appendSelectOption(menu, closeMenu, quiz.id || quiz.meta?.id);
 
@@ -486,9 +475,99 @@ export function saveLocalItemMetadata(itemId, description, source) {
 }
 
 
+/** Right-click on a local item: the SAME list as its ⋮ button, anchored at the cursor. */
+export function openUserItemMenuAt(row, x, y, button = null) {
+  const anchor = button || {
+    getBoundingClientRect: () => ({ top: y, bottom: y, left: x, right: x, width: 0, height: 0 }),
+    contains: () => false,
+  };
+  const type = row.meta?.type;
+  if (type === "folder" || type === "course") showUserFolderActionsOverlay(row, anchor);
+  else if (type === "lesson") showUserLessonActionsOverlay(row, anchor);
+  else if (type === "notebook") showUserNotebookActionsOverlay(row, anchor);
+  else if (type === "youtube_video" || type === "youtube_playlist") showUserYoutubeVideoActionsOverlay(row, anchor);
+  else showUserContentActionsOverlay(row, anchor);
+}
+
+/** ⋮ / right-click menu of a local folder or course: same rows and groups as the item menus. */
+export function showUserFolderActionsOverlay(row, triggerBtn) {
+  const id = row.id || row.meta?.id;
+  const title = row.meta?.title || "";
+  const isCourse = row.meta?.type === "course";
+  const noun = isCourse ? "المادة" : "المجلد";
+
+  openItemDropdownMenu(triggerBtn, (menu, closeMenu, reposition) => {
+    const publish = document.createElement("button");
+    publish.type = "button";
+    publish.className = "exam-action-btn";
+    publish.innerHTML = `${UPLOAD_ICON_SVG}<span>نشر ${noun} على المنصة</span>`;
+    publish.onclick = (e) => {
+      e.stopPropagation();
+      closeMenu();
+      if (isAdminAuthenticated() || hasAdminSessionHint()) uploadItemToPlatform(row.meta?.type, id);
+      else openPublishRequest();
+    };
+    menu.appendChild(publish);
+
+    appendSelectOption(menu, closeMenu, id);
+    appendEditGroup(menu, closeMenu, reposition, [
+      { label: "تغيير العنوان", icon: RENAME_ICON_SVG, onClick: () => renameItem(id, title) },
+    ]);
+
+    const contents = JSON.parse(getFromStorage("user_quizzes", "[]")).filter((r) => r.meta?.parentId === id);
+    menu.appendChild(createExamInfoSubmenu(
+      [{ label: "العناصر", val: String(contents.length) }],
+      async () => (await import("./folder-info-modal.js")).showLocalFolderInfoModal(id),
+      closeMenu,
+      reposition,
+      `معلومات ${noun}`,
+    ));
+
+    if (!isCourse) appendMoveGroup(menu, closeMenu, reposition, id);
+
+    const ask = document.createElement("button");
+    ask.type = "button";
+    ask.className = "exam-action-btn";
+    ask.innerHTML = `${SPARKLE_ICON_SVG}<span>اسأل الباشـمبصمج</span>`;
+    ask.onclick = (e) => {
+      e.stopPropagation();
+      closeMenu();
+      const attachment = resolveUserItemAttachment(id);
+      if (attachment) openAIAgentWithAttachment(attachment, { defaultSystemPrompt: HOME_PAGE_SYSTEM_PROMPT });
+    };
+    menu.appendChild(ask);
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "exam-action-btn exam-action-btn--danger";
+    remove.innerHTML = `${TRASH_ICON_SVG}<span>حذف ${noun}</span>`;
+    remove.onclick = (e) => {
+      e.stopPropagation();
+      closeMenu();
+      deleteFolder(id);
+    };
+    menu.appendChild(remove);
+  });
+}
+
 // ── Shared ⋮ menu groups ────────────────────────────────────────────────────
 // Related actions are collapsed into submenus so the dropdown stays short.
 // Used by both the quiz and lesson menus so they can never drift apart.
+
+function appendPublishRequest(menu, closeMenu) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "exam-action-btn";
+  btn.innerHTML = `${UPLOAD_ICON_SVG}<span>نشر على المنصة</span>`;
+  btn.onclick = (e) => {
+    e.stopPropagation();
+    closeMenu();
+    openPublishRequest();
+  };
+  menu.appendChild(btn);
+}
+
+const UPLOAD_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`;
 
 function appendSelectOption(menu, closeMenu, itemId) {
   const selectOpt = document.createElement("button");

@@ -11,6 +11,7 @@ import { hasStudentHint } from "../../shared/studentAuth.js";
 // A signed-in STUDENT (optional account): no admin JWT, recognised by the owner key profileStore writes.
 const isStudentSession = () => hasStudentHint() && !getAdminRoleInfo();
 import { initMenuIconDrawing } from "./menu-icon-draw.js";
+import "./more-menu.js";
 // Admin notification center: un-hides the bell item in the sidebar and wires up the panel.
 import { initNotificationCenter } from "../notification-center/notification-center.js";
 
