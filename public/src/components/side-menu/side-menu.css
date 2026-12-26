@@ -2846,11 +2846,11 @@ html[data-motion="reduced"] .bq-acct-sheet[open] {
 .more-docs-row .menu-item { flex: 1; }
 .more-docs-toggle {
   display: grid; place-items: center; width: 40px; height: 40px; flex: none;
-  background: none; border: 0; border-radius: 10px; color: var(--color-text); cursor: pointer;
+  background: none; border: 0; border-radius: 10px; color: var(--color-text-primary); cursor: pointer;
 }
-.more-docs-toggle:hover, .more-docs-toggle[aria-expanded="true"], .more-docs-link:hover { background: color-mix(in srgb, var(--color-text) 10%, transparent); }
+.more-docs-toggle[aria-expanded="true"] { background: color-mix(in srgb, var(--color-text-primary) 10%, transparent); }
 .more-docs-list { display: flex; flex-direction: column; gap: 2px; }
-.more-docs-link { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; font-size: .85rem; font-weight: 600; color: var(--color-text); text-decoration: none; white-space: nowrap; }
+.more-docs-link { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; font-size: .85rem; font-weight: 600; color: var(--color-text-primary); text-decoration: none; white-space: nowrap; }
 .more-docs-link svg { flex: none; }
 @media (min-width: 769px) {
   .more-head { display: none; }
@@ -2888,7 +2888,10 @@ html[data-motion="reduced"] .bq-acct-sheet[open] {
 .more-menu .menu-item:hover, .more-menu .menu-item:focus-visible,
 .more-docs-row:hover > .menu-item,
 .more-docs-link:hover, .more-docs-link:focus-visible,
-.more-docs-toggle:hover { background: color-mix(in srgb, var(--color-text) 12%, transparent); }
+.more-docs-toggle:hover, .more-docs-toggle:focus-visible { background: color-mix(in srgb, var(--color-text-primary) 12%, transparent); }
+/* The current page keeps its tint and still answers the pointer. */
+.more-menu .menu-item.active:hover, .more-docs-row:hover > .menu-item.active,
+.more-docs-link.active:hover { background: color-mix(in srgb, var(--color-primary, #6c47ff) 30%, transparent); }
 
 .more-backdrop { position: fixed; inset: 0; z-index: 10000; background: var(--yt-scrim, rgba(8, 10, 18, .5)); }
 .more-backdrop[hidden] { display: none; }
@@ -2899,8 +2902,13 @@ html[data-motion="reduced"] .bq-acct-sheet[open] {
     background: var(--color-surface); border: 1px solid var(--color-border); border-bottom: 0; border-radius: 18px 18px 0 0;
     box-shadow: var(--shadow-lg); animation: more-sheet-in .16s ease;
   }
-  .more-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 10px 8px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); font-weight: 700; color: var(--color-text); }
+  .more-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 10px 8px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); font-weight: 700; color: var(--color-text-primary); }
   .more-head button { width: 36px; height: 36px; border: 0; background: none; color: inherit; font-size: 1.4rem; cursor: pointer; }
+  .more-head button { border-radius: 10px; transition: none; }
+  .more-head button:hover, .more-head button:focus-visible { background: color-mix(in srgb, var(--color-text-primary) 12%, transparent); }
+  .more-head button:active { background: color-mix(in srgb, var(--color-text-primary) 24%, transparent); transform: scale(0.92); }
   .more-menu .menu-item, .more-docs-link { padding-block: 14px; }
+  /* Docs arrow: left when closed, down when open. */
+  .more-docs-toggle[aria-expanded="true"] svg { transform: rotate(-90deg); }
 }
 @keyframes more-sheet-in { from { transform: translateY(24px); opacity: 0; } }

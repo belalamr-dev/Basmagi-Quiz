@@ -22,13 +22,6 @@ I want to design something special on the home page before the final exams, sinc
 Here is what I'm thinking of:
 * A 3d Object in the main page that is inspired by the favicon of the platform, which is a bulb with a question mark inside, meaning it actually works well with final exams. But I need to design the 3d element separatly and test many of them.
 
-### Docs Submenu in the sidebar
-* **Docs submenu**: Item don't have any hover effect, standing on one gives no indication. Don't add a slow transition, make everything quick.
-* **«المزيد» on phones**: 
-    * `#sideMenuMobileAdminSignIn` should have a cofirmation on phones, since the «المزيد» will be clicked alot, users could press that button by mistake. 
-    * The cancel button on phones `aria-label="إغلاق"` should also have a hover effect, and be quick, too.
-    * The `more-docs-toggle` should change direction on phones when it's open/closed.
-
 ### Documents Pages
 `basmagi-quiz.vercel.app/docs` and the others.
 
