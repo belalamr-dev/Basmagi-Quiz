@@ -13,9 +13,6 @@ Issues in here have to be studies and tested well, then turned into a plan, befo
 * ai-agent-chat.js is very large. Splitting tool dispatch out of it would be a natural first step, alongside the registry.
 * Spaced review on the home page, using the quiz history and mistakes you already store: "5 questions due today".
 
-### Notebook Page
-Plot and Imhist and other windows don't get all the features other windows get, see `public\src\features\notebook\image-tool-window.css` and the other related files.
-
 ### Documents Pages
 `basmagi-quiz.vercel.app/docs` and the others.
 
