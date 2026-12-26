@@ -997,6 +997,13 @@
                 <!-- Exam-season bulb (header-bulb.js); the icon stays until 3D is ready -->
                 <div class="header-bulb" id="headerBulb"><img src="/favicon.svg" alt="" width="256" height="256"></div>
 
+                <!-- 3D brain (header-brain.js): click for its effect, hover/tap for the agent button -->
+                <div class="header-brain" id="headerBrain">
+                    <div class="header-brain__model" role="button" tabindex="0" aria-label="حرّك عقل الباشــمبصمج"><img
+                            src="/assets/images/ai-agent.svg" alt="" width="512" height="512"></div>
+                    <button type="button" class="header-brain__open">افتح الباشــمبصمج</button>
+                </div>
+
                 <!-- Personalised greeting pill (JS sets innerHTML) -->
                 <button class="header-badge" id="user-name" onclick="changeUsername(``)" aria-live="polite"
                     aria-label="تغيير اسم المستخدم" type="button">
@@ -1496,6 +1503,7 @@
     </script>
     <script src="/src/shared/analytics-beacon.js" defer></script>
     <script type="module" src="/src/features/home/header-bulb.js"></script>
+    <script type="module" src="/src/features/home/header-brain.js"></script>
 </body>
 
 </html>

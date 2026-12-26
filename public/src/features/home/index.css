@@ -4031,39 +4031,108 @@ kbd {
 
 /* «مراجعة اليوم» */
 
-/* ── Header bulb: sits on the left, the header text moves right beside it ── */
+/* ── Header models: bulb on the left, AI brain on the right, text centered between ── */
 .header-content {
-  --bulb-size: 180px;
+  --model-size: 180px;
 }
 
-.header-content > :not(.header-bulb) {
+.header-content > :not(.header-bulb, .header-brain) {
   position: relative;
-  left: calc(var(--bulb-size) / 2);
-  max-width: calc(100% - var(--bulb-size));
+  max-width: min(680px, calc(100% - 2 * var(--model-size)));
+}
+
+.header-bulb,
+.header-brain {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: var(--model-size);
+  height: var(--model-size);
 }
 
 .header-bulb {
-  position: absolute;
   left: 0;
-  top: 50%;
-  translate: 0 -50%;
-  width: var(--bulb-size);
-  height: var(--bulb-size);
+}
+
+.header-brain {
+  right: 0;
+  z-index: 2;
+}
+
+.header-bulb,
+.header-brain__model {
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
 
-.header-bulb img {
+.header-brain__model {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.header-bulb img,
+.header-brain__model img {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.header-bulb:focus-visible {
+/* The favicon art has a margin around it and the brain art has none: match their visual size. */
+.header-brain__model img {
+  padding: 5%;
+  box-sizing: border-box;
+}
+
+.header-bulb:focus-visible,
+.header-brain__model:focus-visible {
   outline: 2px solid var(--color-text-secondary);
   border-radius: 50%;
+}
+
+/* Overlaps the model's lower edge, so the pointer can travel to it without losing hover. */
+.header-brain__open {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  translate: -50% 0;
+  white-space: nowrap;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-dark);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-lg);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+}
+
+.header-brain.is-open .header-brain__open,
+.header-brain:has(:focus-visible) .header-brain__open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .header-brain:hover .header-brain__open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+.header-brain__open[aria-busy="true"] {
+  opacity: 0.7;
+  cursor: progress;
 }
 
 .header p.header-countdown {
@@ -4071,24 +4140,46 @@ kbd {
   font-weight: 700;
 }
 
+/* Phones: still side by side. Both models shrink equally and use some of the header's padding. */
 @media (max-width: 768px) {
   .header-content {
-    --bulb-size: clamp(84px, 27vw, 140px);
+    --model-size: clamp(64px, 21vw, 140px);
+    --model-bleed: 14px;
   }
 
-  .header-bulb {
-    left: -8px;
-    top: 12px;
+  .header-content > :not(.header-bulb, .header-brain) {
+    max-width: calc(100% - 2 * (var(--model-size) - var(--model-bleed)));
+  }
+
+  .header-bulb,
+  .header-brain {
+    top: 6px;
     translate: none;
   }
 
-  .header h1 {
-    font-size: clamp(1.15rem, 5.6vw, 1.75rem);
+  .header-bulb {
+    left: calc(-1 * var(--model-bleed));
   }
 
-  /* The subject title / breadcrumb keeps the full width under the bulb. */
+  .header-brain {
+    right: calc(-1 * var(--model-bleed));
+  }
+
+  /* Anchored to the model's right edge so the label never leaves the header. */
+  .header-brain__open {
+    left: auto;
+    right: 4px;
+    translate: none;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  .header h1 {
+    font-size: clamp(1rem, 5.2vw, 1.75rem);
+  }
+
+  /* The subject title / breadcrumb keeps the full width under the models. */
   .header-content > #Subjects-text {
-    left: 0;
     max-width: 100%;
   }
 }

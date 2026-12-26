@@ -1,0 +1,96 @@
+diff --git a/public/src/features/home/brain3d.js b/public/src/features/home/brain3d.js
+index 11f199b..54847f3 100644
+--- a/public/src/features/home/brain3d.js
++++ b/public/src/features/home/brain3d.js
+@@ -53,18 +53,18 @@ async function mount(host, opts = {}) {
+   const lift = { value: 0 }; // shared brightness kick on click
+ 
+   // Flat icon colors with a light view-space shading; left and right halves differ, as in the icon.
+-  const paint = (left, right = left) =>
++  const paint = (left, right = left, depth = 0.1) =>
+     new T.ShaderMaterial({
+-      uniforms: { uL: { value: rgb(left) }, uR: { value: rgb(right) }, uLift: lift },
++      uniforms: { uL: { value: rgb(left) }, uR: { value: rgb(right) }, uLift: lift, uDepth: { value: depth } },
+       vertexShader:
+         "varying vec3 vN; varying float vX; void main(){ vN = normalize(normalMatrix * normal); vX = position.x;" +
+         " gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+       fragmentShader:
+-        "uniform vec3 uL; uniform vec3 uR; uniform float uLift; varying vec3 vN; varying float vX;" +
++        "uniform vec3 uL; uniform vec3 uR; uniform float uLift; uniform float uDepth; varying vec3 vN; varying float vX;" +
+         " void main(){ vec3 n = normalize(vN); vec3 c = vX < 0.0 ? uL : uR;" +
+         " float d = max(dot(n, normalize(vec3(-.35, .5, .8))), 0.0);" +
+-        " float g = pow(max(dot(n, normalize(vec3(-.3, .45, 1.0))), 0.0), 40.0);" +
+-        " gl_FragColor = vec4(c * (.78 + .25 * d) + g * .14 + uLift * .16, 1.0); }",
++        " float g = pow(max(dot(n, normalize(vec3(-.3, .45, 1.0))), 0.0), 60.0);" +
++        " gl_FragColor = vec4(c * (1.0 + uDepth * (d - .75)) + g * uDepth * .3 + uLift * .16, 1.0); }",
+     });
+   const add = (geometry, material, parent = brain) => {
+     const mesh = new T.Mesh(geometry, material);
+@@ -87,7 +87,11 @@ async function mount(host, opts = {}) {
+     const span = (hi.a - lo.a + Math.PI * 2) % (Math.PI * 2) || 1;
+     return lo.r + (hi.r - lo.r) * Math.min(1, ((a - lo.a + Math.PI * 2) % (Math.PI * 2)) / span);
+   };
+-  const profile = (r) => DOME * Math.sqrt(Math.max(0, 1 - r * r));
++  // flat at the edge so the outline keeps its full width, like the icon; rounded further in
++  const profile = (r) => {
++    const u = Math.min(1, Math.max(0, (1 - r) / 0.5));
++    return DOME * 0.8 * u * u * (3 - 2 * u);
++  };
+   const heightAt = (x, y) => {
+     const dx = x - CENTER[0], dy = y - CENTER[1];
+     return profile(Math.min(1, Math.hypot(dx, dy) / rimRadius(Math.atan2(dy, dx))));
+@@ -118,19 +122,19 @@ async function mount(host, opts = {}) {
+     if (Math.sign(nrm.getZ(n * Math.floor(RINGS / 2))) !== side) for (let i = 0; i < nrm.count; i++) nrm.setXYZ(i, -nrm.getX(i), -nrm.getY(i), -nrm.getZ(i));
+     return g;
+   };
+-  const fill = paint("#FFDF5B", "#FFD000");
++  const fill = paint("#FFDF5B", "#FFD000", 0.04); // nearly flat, like the icon
+   fill.side = T.DoubleSide;
+   add(dome(1), fill);
+   add(dome(-1), fill);
+ 
+   // ── Raised strokes: outline rim, folds and mid line, as rounded tubes ──
+-  const ink = paint("#FFF49C", "#FFE156");
+-  const knob = new T.SphereGeometry(15, 20, 14);
++  const ink = paint("#FFF49C", "#FFE156", 0.04);
++  const knob = new T.SphereGeometry(16, 20, 14);
+   const paths = []; // the pulses run along these
+   const inkL = paint("#FFF49C"), inkR = paint("#FFE156"); // knobs sit at local x = 0, so tint per side
+   const tube = (points, closed = false) => {
+     const path = new T.CatmullRomCurve3(points, closed);
+-    add(new T.TubeGeometry(path, Math.max(48, points.length), 15, 16, closed), ink);
++    add(new T.TubeGeometry(path, Math.max(48, points.length), 16, 16, closed), ink);
+     if (!closed) {
+       for (const end of [points[0], points[points.length - 1]]) add(knob, end.x < 0 ? inkL : inkR).position.copy(end);
+     }
+diff --git a/public/src/features/home/index.css b/public/src/features/home/index.css
+index c15e354..dea1e11 100644
+--- a/public/src/features/home/index.css
++++ b/public/src/features/home/index.css
+@@ -4092,11 +4092,11 @@ kbd {
+   border-radius: 50%;
+ }
+ 
+-/* Overlaps the model's lower edge, so the pointer can travel to it without losing hover. */
++/* Sits just below the model; the ::before strip keeps hover while the pointer travels to it. */
+ .header-brain__open {
+   position: absolute;
+   left: 50%;
+-  bottom: -14px;
++  bottom: -30px;
+   translate: -50% 0;
+   white-space: nowrap;
+   padding: 8px 16px;
+@@ -4115,6 +4115,12 @@ kbd {
+   transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+ }
+ 
++.header-brain__open::before {
++  content: "";
++  position: absolute;
++  inset: -14px 0 100%;
++}
++
+ .header-brain.is-open .header-brain__open,
+ .header-brain:has(:focus-visible) .header-brain__open {
+   opacity: 1;

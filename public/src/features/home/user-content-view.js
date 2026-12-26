@@ -67,7 +67,7 @@ import { handleYoutubeToolCall, findSavedYoutubeItem } from "./youtube-agent-too
 import { createUserContentCard, createUserLessonCard, createUserNotebookCard, createUserYoutubeVideoCard, createUserYoutubePlaylistCard } from "./item-card.js";
 import { takePendingHighlight } from "./mcp-draft-import.js";
 import { openInlineCreateQuizModal } from "./create-quiz-modal.js";
-import { createAIAgentFab } from "../../components/ai-agent/ai-agent-lazy.js";
+import { createAIAgentFab, loadAIAgentModule } from "../../components/ai-agent/ai-agent-lazy.js";
 import { consumeAgentOpenIntent, requestMaximizedOpen } from "../../components/ai-agent/ai-agent-route.js";
 import { HOME_PAGE_SYSTEM_PROMPT } from "../../components/ai-agent/ai-agent-default-prompts.js";
 import { HOME_PAGE_SUGGESTED_PROMPTS } from "../../components/ai-agent/ai-agent-suggested-prompts.js";
@@ -718,6 +718,49 @@ export function getHomeFolderTreePrompt() {
 }
 
 /**
+ * Options of the «محتواي» agent: used by its floating button and by the header brain.
+ *
+ * contextSummary: a lightweight { title, questionCount, types } per quiz — NOT
+ * the full quiz JSON, which could blow the context window. Read access lets the
+ * assistant answer "what quizzes do I have" without a tool round-trip; create
+ * access (enableTools + onToolCall) lets it save a new quiz once the user
+ * confirms one.
+ */
+function homeAgentOptions() {
+  return {
+    placeholder: "اسأل الباشــمبصمج",
+    pageKey: "home",
+    defaultSystemPrompt: HOME_PAGE_SYSTEM_PROMPT,
+    suggestedPrompts: HOME_PAGE_SUGGESTED_PROMPTS,
+    enableFileUpload: true,
+    contextSummary: () =>
+      JSON.parse(getFromStorage("user_quizzes", "[]")).map((quiz) => ({
+        title: qz(quiz, "title"),
+        itemType: quiz.meta?.type || "quiz",
+        questionCount: qz(quiz, "count"),
+        sectionCount: quiz.stats?.sectionCount || quiz.lesson?.sections?.length || 0,
+        types: qz(quiz, "type"),
+      })),
+    contextPrompt: getHomeFolderTreePrompt,
+    enableTools: true,
+    toolNames: HOME_TOOL_NAMES,
+    onToolCall: handleQuizToolCall,
+  };
+}
+
+/** Opens الباشـمبصمج over whatever home view is showing (header brain button). */
+export async function openHomeAgent() {
+  // A view with its own floating button (محتواي, a lesson) opens that agent.
+  const fab = document.querySelector(".ai-agent-fab");
+  if (fab) {
+    fab.click();
+    return;
+  }
+  const { openAIAgentModal } = await loadAIAgentModule();
+  openAIAgentModal(homeAgentOptions(), null);
+}
+
+/**
  * Render user-created quizzes VIEW (Folder Content)
  */
 /** Marks the card of a freshly created item (looked up by data-item-id). No-op if it is not on this level. */
@@ -1159,39 +1202,7 @@ export function renderUserContentView() {
     // fixed-positioned outside the render flow doesn't need special
     // placement here beyond being present in the DOM.
     //
-    // contextSummary: a lightweight { title, questionCount, types } per
-    // quiz — NOT the full quiz JSON, which could blow the context window.
-    // Read access lets the assistant answer "what quizzes do I have"
-    // without a tool round-trip; create access (enableTools +
-    // onToolCall) lets it save a new quiz once the user confirms one.
-    const getLiveContextSummary = () => {
-      const liveQuizzes = JSON.parse(getFromStorage("user_quizzes", "[]"));
-      return liveQuizzes.map((quiz) => ({
-        title: qz(quiz, "title"),
-        itemType: quiz.meta?.type || "quiz",
-        questionCount: qz(quiz, "count"),
-        sectionCount: quiz.stats?.sectionCount || quiz.lesson?.sections?.length || 0,
-        types: qz(quiz, "type"),
-      }));
-    };
-
-    const getLiveFolderTreePrompt = () => {
-      const liveQuizzes = JSON.parse(getFromStorage("user_quizzes", "[]"));
-      return buildFolderTreeContextPrompt(liveQuizzes);
-    };
-
-    const agentFab = createAIAgentFab({
-      placeholder: "اسأل الباشــمبصمج",
-      pageKey: "home",
-      defaultSystemPrompt: HOME_PAGE_SYSTEM_PROMPT,
-      suggestedPrompts: HOME_PAGE_SUGGESTED_PROMPTS,
-      enableFileUpload: true,
-      contextSummary: getLiveContextSummary,
-      contextPrompt: getLiveFolderTreePrompt,
-      enableTools: true,
-      toolNames: HOME_TOOL_NAMES,
-      onToolCall: handleQuizToolCall,
-    });
+    const agentFab = createAIAgentFab(homeAgentOptions());
     container.appendChild(agentFab);
 
     // Opened via /ai-agent (or /my-content/ai-agent): open the agent window,

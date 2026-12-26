@@ -80,8 +80,9 @@
       t += dt * s.speed; flash = Math.max(0, flash - dt * 1.2);
       if (++frames && now - since > 500) { fps = Math.round(frames * 1000 / (now - since)); frames = 0; since = now; }
       const power = s.glow * (1 + s.boost) + flash * 1.5, ease = 1 - Math.exp(-dt * 6);
-      bulb.rotation.y += ((s.follow ? tx * .38 : Math.sin(t * .7) * .22) - bulb.rotation.y) * ease;
-      bulb.rotation.x += ((s.follow ? ty * .18 : 0) - bulb.rotation.x) * ease;
+      const idle = s.speed > 0; // false in High Performance Mode: still at rest, clicks still animate
+      bulb.rotation.y += ((idle ? (s.follow ? tx * .38 : Math.sin(t * .7) * .22) : 0) - bulb.rotation.y) * ease;
+      bulb.rotation.x += ((idle && s.follow ? ty * .18 : 0) - bulb.rotation.x) * ease;
       rig.rotation.z = -bulb.rotation.y * .15;
       rig.position.y = Math.sin(t * 1.6) * 3;
       rig.scale.setScalar(1 + Math.sin(flash * Math.PI) * .05);
@@ -92,16 +93,18 @@
       rays.forEach((m, i) => { const { home, dir } = m.userData, d = Math.sin(t * 3 + i * 1.3) * 2.5 + flash * 6; m.position.set(home.x + dir.x * d, home.y + dir.y * d, -3); m.scale.setScalar(Math.min(1.15, .6 + power * .4)); });
       for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i], u = p.userData; u.life -= dt; u.v.y -= dt * u.g; p.position.addScaledVector(u.v, dt); p.material.rotation += u.spin * dt; p.material.opacity = Math.min(1, u.life * 2); if (u.life <= 0) drop(i); }
       R.render(scene, cam);
+      // nothing moving: stop drawing until a click, setting change or resize wakes the loop
+      if (!idle && !parts.length && !flash && Math.abs(bulb.rotation.y) + Math.abs(bulb.rotation.x) < .002) { cancelAnimationFrame(raf); raf = 0; }
     }
     const sync = () => { const run = seen && !document.hidden; if (run && !raf) { last = since = performance.now(); frames = 0; raf = requestAnimationFrame(frame); } else if (!run && raf) { cancelAnimationFrame(raf); raf = 0; } };
     const io = new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }); io.observe(host);
-    const ro = new ResizeObserver(() => { const w = host.clientWidth * 1.5 || 1, h = host.clientHeight * 1.5 || 1; R.setSize(w, h, false); cam.top = 198; cam.bottom = -198; cam.left = -198 * w / h; cam.right = 198 * w / h; cam.updateProjectionMatrix(); }); ro.observe(host);
+    const ro = new ResizeObserver(() => { const w = host.clientWidth * 1.5 || 1, h = host.clientHeight * 1.5 || 1; R.setSize(w, h, false); cam.top = 198; cam.bottom = -198; cam.left = -198 * w / h; cam.right = 198 * w / h; cam.updateProjectionMatrix(); sync(); }); ro.observe(host);
     document.addEventListener('visibilitychange', sync); sync();
     return {
-      set: o => Object.assign(s, o),
+      set: o => { Object.assign(s, o); sync(); },
       burst() {
         flash = 1;
-        if (!s.speed) return;
+        sync();
         const main = pick(glyphs), count = 6 + Math.random() * 8 | 0, aim = (Math.random() - .5) * 1.8, speed = 150 + Math.random() * 110, gravity = 60 + Math.random() * 80;
         for (let i = 0; i < count; i++) {
           if (parts.length >= 140) drop(0);
