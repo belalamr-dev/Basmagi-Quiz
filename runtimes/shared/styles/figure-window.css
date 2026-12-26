@@ -140,3 +140,9 @@ html[data-theme="dark"] .mlfw-act, html[data-theme="dark-slate"] .mlfw-act { col
 @media (prefers-reduced-motion: reduce) {
   .mlfw-btn, .mlfw-snap { transition: none; }
 }
+@media (pointer: coarse) {
+  .mlfw-btn { width: 36px; height: 36px; }
+  .mlfw .mlfw-bar { padding-inline: 132px; }
+  .mlfw.is-min .mlfw-bar { padding-inline: 92px; }
+  .mlfw-rz.rz-se { width: 28px; height: 28px; }
+}

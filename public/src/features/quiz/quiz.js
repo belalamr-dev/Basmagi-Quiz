@@ -15,6 +15,7 @@ import { getManifest } from "../../shared/quizManifest.js";
 import { initMenuIconDrawing } from "../../components/side-menu/menu-icon-draw.js";
 import { gameEngine } from "../../shared/gameEngine.js";
 import { recordMistakes } from "../../shared/quiz-mistakes.js";
+import { updateReview } from "../../shared/review-schedule.js";
 import {
   _confirm,
   _alert,
@@ -2948,18 +2949,21 @@ async function finish(skipconfirmationNotification) {
 
   // Password-protected questions are never copied anywhere the AI agent can read.
   if (!(metaData.passwordProtected || metaData.password || metaData.protected)) {
+    const answered = questions
+      .map((q, i) => ({
+        question: q,
+        correct: isEssayQuestion(q) ? null
+          : isCompleteQuestion(q) ? gradeCompleteQuestion(q, userAnswers[i]).allCorrect
+            : isAnswerCorrect(userAnswers[i], q.correct ?? q.answer),
+      }))
+      .filter((a) => a.correct !== null); // essays are not auto-graded here
     recordMistakes({
       examId,
       title: metaData.title,
       category: metaData.category,
-      questions: questions
-        .filter((q, i) => {
-          if (isCompleteQuestion(q)) return !gradeCompleteQuestion(q, userAnswers[i]).allCorrect;
-          if (isEssayQuestion(q)) return false;
-          return !isAnswerCorrect(userAnswers[i], q.correct ?? q.answer);
-        })
-        .map((q) => q.q),
+      questions: answered.filter((a) => !a.correct).map((a) => a.question.q),
     });
+    updateReview(answered);
   }
 
   const finalOutput = {

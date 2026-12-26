@@ -7,6 +7,7 @@
 import { userProfile } from "../../shared/userProfile.js";
 import { getSubscribedCourses } from "../../shared/filterUtils.js";
 import { getFromStorage } from "../../shared/storage-helpers.js";
+import { createReviewCard } from "./review-card.js";
 import { container, title } from "./dom-refs.js";
 import {
   getNavigationStack,
@@ -334,6 +335,8 @@ export async function renderRootCategories() {
         tone: "ok",
       });
     }
+    const reviewCard = createReviewCard();
+    if (reviewCard) container.appendChild(reviewCard);
     container.appendChild(comb);
 
     const fragment = document.createDocumentFragment();

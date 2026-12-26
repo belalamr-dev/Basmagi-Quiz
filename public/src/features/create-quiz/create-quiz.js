@@ -1,6 +1,7 @@
 import { handleReadOnlyLibraryToolCall } from "../../components/ai-agent/ai-agent-readonly-tools.js";
 // public/src/features/create-quiz/create-quiz.js
 
+import { detectMediaTypeFromUrl, buildMediaHtmlTag } from "./media-helpers.js";
 import "../../shared/text-direction-sync.js";
 import {
   showNotification,
@@ -2628,17 +2629,6 @@ function detectMediaTypeFromFile(file) {
   return null;
 }
 
-/** Detect media type ("image"|"audio"|"video"|null) from a URL string. */
-function detectMediaTypeFromUrl(url) {
-  if (!url) return null;
-  const clean = url.split("?")[0].split("#")[0].trim().toLowerCase();
-  if (/youtube\.com\/watch\?v=|youtu\.be\//i.test(url)) return "video";
-  if (/\.(jpe?g|png|gif|webp|svg)$/.test(clean)) return "image";
-  if (/\.(mp3|ogg|wav|webm|aac|m4a)$/.test(clean)) return "audio";
-  if (/\.(mp4|ogv|mov)$/.test(clean)) return "video";
-  return null;
-}
-
 // Kept: still used by the insert-at-cursor upload path's error/success
 // notifications (uploadMediaFileForMarkdown, handleMarkdownMediaFile).
 const MEDIA_TYPE_LABELS = { image: "صورة", audio: "ملف صوتي", video: "فيديو" };
@@ -2691,34 +2681,6 @@ syncActionsMenuConvertSingleButton();
 // <img>/<video>/<audio> HTML snippet (e.g. copied from a browser's "copy
 // image" action) is inserted as-is, since markdown.js understands it
 // natively.
-
-/**
- * Builds the raw HTML media tag markdown.js's renderMarkdown() now renders
- * directly (see the "Step -1: Raw HTML media tags" block in markdown.js's
- * _renderMarkdownCore) — an `<img>` tag for images, `<video>`/`<audio>`
- * for everything else. YouTube links are inserted as an ordinary
- * `<video src="youtube-url">` tag too; markdown.js detects the YouTube URL
- * itself and swaps in an iframe embed at render time, so no special case
- * is needed here.
- * @param {"image"|"audio"|"video"} mediaType
- * @param {string} url
- * @param {{width?: number, height?: number, alt?: string}} [opts]
- */
-function buildMediaHtmlTag(mediaType, url, opts = {}) {
-  const esc = (v) => String(v ?? "").replace(/"/g, "&quot;");
-  if (mediaType === "image") {
-    const dims =
-      (opts.width ? ` width="${opts.width}"` : "") +
-      (opts.height ? ` height="${opts.height}"` : "");
-    // alt text intentionally fixed (not the raw filename), matching the
-    // alt text already used by migrated legacy image tags ("صورة توضيحية
-    // للسؤال" — "illustrative image for the question") for consistency
-    // across old and new content.
-    const alt = opts.alt ?? "صورة توضيحية للسؤال";
-    return `<img${dims} alt="${esc(alt)}" src="${esc(url)}" />`;
-  }
-  return `<${mediaType} src="${esc(url)}"></${mediaType}>`;
-}
 
 /**
  * Uploads a File to Supabase Storage using the same "quiz-media" bucket,

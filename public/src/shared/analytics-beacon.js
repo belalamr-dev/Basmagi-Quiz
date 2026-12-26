@@ -73,6 +73,9 @@
     document.addEventListener("visibilitychange", onChange);
   }
 
+  // Named events (counted per day, no identifier). Absent on localhost / for admins.
+  window.basmagiEvent = post;
+
   whenVisible(trackView);
 
   // Home-page SPA: a new pathname is a new view (query-only or hash-only changes are ignored to prevent inflating views on search/filter).

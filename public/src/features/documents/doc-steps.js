@@ -14,6 +14,7 @@ document.addEventListener("click", async (e) => {
     try {
       await navigator.clipboard.writeText(copy.dataset.copy || "");
       done(copy, "تم النسخ ✓");
+      if (copy.dataset.copy?.endsWith("/api/mcp")) window.basmagiEvent?.("mcp_copy");
     } catch {
       // Clipboard API unavailable (http / old browser): select the text so Ctrl+C works.
       const code = copy.closest(".doc-copy")?.querySelector("code");
