@@ -907,6 +907,14 @@ function _initRequestForm() {
  * Called once from index.html's DOMContentLoaded to attach all dialog
  * event listeners. Must be called after the dialog HTML is in the page.
  */
+/** Opens the dialog directly on «طلب انضمام كمشرف», saying why the visitor got there. */
+export async function openAdminRequestForm(reason) {
+  await openSignInDialog();
+  _showRequestForm("");
+  const subtitle = document.querySelector("#adminSignInDialog .sd-request-subtitle");
+  if (subtitle && reason) subtitle.textContent = reason;
+}
+
 export function initSignInDialog() {
   _dialog = document.getElementById("adminSignInDialog");
   if (!_dialog) return;

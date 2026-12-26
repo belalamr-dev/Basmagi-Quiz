@@ -635,22 +635,6 @@ function buildExamShareUrl(examId) {
 
 function showExamActionsOverlay(exam, showDownloadPopup, triggerBtn) {
   openItemDropdownMenu(triggerBtn, (menu, closeMenu, reposition) => {
-    const downloadOpt = document.createElement("button");
-    downloadOpt.type = "button";
-    downloadOpt.className = exam.passwordProtected
-      ? "exam-action-btn mobile-only exam-action-btn--primary is-password-protected"
-      : "exam-action-btn mobile-only exam-action-btn--primary";
-    downloadOpt.innerHTML = exam.passwordProtected
-      ? `${LOCK_ICON_SVG}<span>تحميل</span>`
-      : `${DOWNLOAD_ICON_SVG}<span>تحميل</span>`;
-    if (exam.passwordProtected) downloadOpt.title = "هذا الامتحان محمي بكلمة مرور";
-    downloadOpt.onclick = (e) => {
-      e.stopPropagation();
-      closeMenu();
-      showDownloadPopup();
-    };
-    menu.appendChild(downloadOpt);
-
     const copyOpt = document.createElement("button");
     copyOpt.type = "button";
     copyOpt.className = "exam-action-btn";

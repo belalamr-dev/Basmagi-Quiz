@@ -8,6 +8,7 @@ import { userProfile } from "../../shared/userProfile.js";
 import { getSubscribedCourses } from "../../shared/filterUtils.js";
 import { getFromStorage } from "../../shared/storage-helpers.js";
 import { createReviewCard } from "./review-card.js";
+import "./card-context-menu.js";
 import { container, title } from "./dom-refs.js";
 import {
   getNavigationStack,
@@ -184,7 +185,7 @@ export function attachCourseActionsMenu(card, course, categoryTree, { showUnsubs
         const unsubscribe = document.createElement("button");
         unsubscribe.type = "button";
         unsubscribe.className = "exam-action-btn exam-action-btn--danger";
-        unsubscribe.textContent = "إلغاء الاشتراك";
+        unsubscribe.innerHTML = `${TRASH_ICON_SVG}<span>إلغاء الاشتراك</span>`;
         unsubscribe.onclick = async (e) => {
           e.stopPropagation();
           if (!(await _confirm("هل أنت متأكد من إلغاء الاشتراك في هذه المادة؟"))) return;
@@ -336,7 +337,10 @@ export async function renderRootCategories() {
       });
     }
     const reviewCard = createReviewCard();
-    if (reviewCard) container.appendChild(reviewCard);
+    if (reviewCard) {
+      const capIn = cap.querySelector(".cap-in");
+      capIn.insertBefore(reviewCard, capIn.querySelector(".pill"));
+    }
     container.appendChild(comb);
 
     const fragment = document.createDocumentFragment();

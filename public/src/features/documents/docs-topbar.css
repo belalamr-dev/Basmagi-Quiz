@@ -1,0 +1,69 @@
+/* ── apple.com-style docs top bar (docs-topbar.js) ───────────────────────── */
+html { scroll-padding-top: 60px; }
+.top-bar { z-index: 62; }
+.docs-bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--color-border);
+  font-size: .8rem;
+}
+/* documents.css styles bare ul/li (column, padding, font size): reset all of it here. */
+.docs-bar__list { display: flex; flex-direction: row; justify-content: center; gap: 2px; margin: 0; padding: 0 8px; list-style: none; color: var(--color-text); }
+.docs-bar li { padding: 0; margin: 0; font-size: inherit; line-height: 1.5; }
+.docs-bar__item { display: flex; align-items: center; }
+.docs-bar__link { display: flex; align-items: center; height: 44px; padding: 0 10px; color: var(--color-text); text-decoration: none; opacity: .82; white-space: nowrap; }
+.docs-bar__link:hover, .docs-bar__link[aria-current="page"] { opacity: 1; }
+.docs-bar__link[aria-current="page"] { font-weight: 700; }
+.docs-bar__more, .docs-bar__toggle { background: none; border: 0; color: var(--color-text); cursor: pointer; font: inherit; }
+.docs-bar__toggle { display: none; }
+.docs-bar__flyout { display: none; }
+.docs-bar__flyout a { display: block; padding: 7px 0; color: var(--color-text); text-decoration: none; opacity: .85; }
+.docs-bar__flyout a:hover { opacity: 1; text-decoration: underline; }
+
+@media (min-width: 901px) {
+  /* The chevron stays reachable by keyboard without taking room in the bar. */
+  .docs-bar__more { width: 0; padding: 0; overflow: hidden; opacity: 0; }
+  .docs-bar__more:focus-visible { width: 20px; opacity: 1; }
+  .docs-bar__item.is-open .docs-bar__flyout {
+    display: block;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    padding: 18px max(24px, calc(50% - 360px)) 26px;
+    columns: 2;
+    font-size: 1rem;
+    font-weight: 600;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+@media (max-width: 900px) {
+  .docs-bar__toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 44px; padding: 0 18px; font-weight: 700; }
+  .docs-bar__list { display: none; }
+  .docs-bar.is-menu-open .docs-bar__list {
+    display: block;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: calc(100dvh - 44px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 24px 96px;
+    background: var(--color-surface);
+  }
+  .docs-bar__item { flex-wrap: wrap; justify-content: space-between; border-bottom: 1px solid var(--color-border); }
+  .docs-bar__link { font-size: 1.1rem; padding: 0; }
+  .docs-bar__more { width: 44px; height: 44px; }
+  .docs-bar__item.is-open .docs-bar__more svg { transform: rotate(180deg); }
+  .docs-bar__item.is-open .docs-bar__flyout { display: block; flex-basis: 100%; padding: 0 12px 10px; font-size: .95rem; }
+}
+
+@media (min-width: 769px) {
+  .docs-bar { margin-inline-start: -16px; } /* RTL: the sidebar side */
+}

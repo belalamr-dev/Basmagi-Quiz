@@ -3,7 +3,7 @@ import { inferQuestionType } from "../../shared/rate-answers.js";
 import { getFolderContentsCount } from "./folder-counts.js";
 import { getFromStorage, setInStorage } from "../../shared/storage-helpers.js";
 import { _prompt, _confirm, _confirmTyped, showNotification } from "../../components/notifications/notifications.js";
-import { isAdminAuthenticated } from "../../shared/adminAuth.js";
+import { isAdminAuthenticated, hasAdminSessionHint } from "../../shared/adminAuth.js";
 import { renderUserContentView, updateBulkActionBar } from "./user-content-view.js";
 import { getSelectedUserContent } from "./app-state.js";
 import { toSlug } from "./slug-utils.js";
@@ -777,17 +777,7 @@ let customMenuJustOpened = false;
 const CREATE_FOLDER_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`;
 const CREATE_COURSE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`;
 const UPLOAD_FOLDER_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`;
-const SELECT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`;
-const RENAME_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
-// Matches the ⋮ dropdown's own "تعديل الامتحان" icon (EDIT_ICON_SVG in
-// icons.js), redrawn at this menu's 15x15 size instead of importing the
-// 18x18 version, so every icon in this context menu shares one consistent
-// scale.
-const EDIT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>`;
-const INFO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`;
 const DELETE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;
-const MOVE_TO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V5c0-1.1.9-2 2-2h3.9c.7 0 1.3.3 1.7.9l.8 1.2c.4.6 1 .9 1.7.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2"/><path d="M2 13h10"/><path d="m9 16 3-3-3-3"/></svg>`;
-const ASK_AI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 16 .7 2.3L22 19l-2.3.7z"/></svg>`;
 // Matches the sidebar's "إنشاء امتحانات" lightbulb/question icon, scaled to
 // this menu's 15x15 size.
 const CREATE_QUIZ_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.9 1.2 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/><path d="M10.5 6.5a1.5 1.5 0 0 1 3 0c0 1-1.5 1.5-1.5 2.5"/><path d="M12 12h.01"/><line x1="19" y1="18" x2="19" y2="22"/><line x1="17" y1="20" x2="21" y2="20"/></svg>`;
@@ -844,115 +834,23 @@ export function showContextMenu(e, targetType, targetId, targetTitle) {
   e.preventDefault();
   contextMenuEl.innerHTML = "";
 
-  // Right-click (or ⋮) on an item shows ONLY that item's own commands.
-  // The global commands (create, import, trash, delete-all) are shown only
-  // when right-clicking empty space; on touch devices they are reachable from
-  // the «محتواي» card ⋮ menu and the "إنشاء" button instead.
   if (targetType === "item" || targetType === "folder" || targetType === "course") {
-    buildItemMenuItems(targetType, targetId, targetTitle);
-  } else {
-    buildGlobalMenuItems();
+    const row = readUserContent().find((q) => (q.id || q.meta?.id) === targetId);
+    if (!row) return;
+    // Right-click anchors at the cursor, the ⋮ button anchors at itself.
+    const button = e.type === "click" ? e.currentTarget || e.target.closest("button") : null;
+    const x = e.clientX, y = e.clientY;
+    import("./user-content-card.js").then(({ openUserItemMenuAt }) => openUserItemMenuAt(row, x, y, button));
+    return;
   }
+
+  buildGlobalMenuItems();
 
   contextMenuEl.style.left = `${e.pageX}px`;
   contextMenuEl.style.top = `${e.pageY}px`;
   contextMenuEl.style.display = "flex";
   customMenuJustOpened = true;
   positionContextMenu(e);
-}
-
-/** Item-scoped commands: quiz / lesson / folder / course. */
-function buildItemMenuItems(targetType, targetId, targetTitle) {
-  contextMenuEl.appendChild(createMenuItem(SELECT_SVG, "تحديد", () => selectItem(targetId)));
-
-  const targetRow = readUserContent().find((q) => (q.id || q.meta?.id) === targetId);
-  const isLesson = targetRow?.meta?.type === "lesson";
-  const rename = { icon: RENAME_SVG, label: "تغيير العنوان", onClick: () => renameItem(targetId, targetTitle) };
-
-  const isVideo = ["youtube_video", "youtube_playlist"].includes(targetRow?.meta?.type);
-  if (isVideo) {
-    // Videos: title and description come from YouTube (read-only). Edit actions
-    // do not apply, so the "تعديل" group is left out for them.
-  } else if (targetType === "item") {
-    // "item" covers both quizzes and lessons — send each to its own editor.
-    // Edit actions are grouped in one "تعديل" submenu to keep the menu short.
-    contextMenuEl.appendChild(
-      createSubmenuItem(EDIT_SVG, "تعديل", [
-        rename,
-        {
-          icon: EDIT_SVG,
-          label: "الوصف والمصدر",
-          onClick: async () => {
-            const [{ openDescriptionSourceModal }, { saveLocalItemMetadata }] = await Promise.all([
-              import("./description-source-modal.js"),
-              import("./user-content-card.js"),
-            ]);
-            openDescriptionSourceModal({
-              title: targetRow?.meta?.title || targetTitle || "",
-              description: targetRow ? (qz(targetRow, "description") || targetRow.meta?.description || "") : "",
-              source: targetRow ? (qz(targetRow, "source") || targetRow.meta?.source || "") : "",
-              onSave: ({ description, source }) => saveLocalItemMetadata(targetId, description, source),
-            });
-          },
-        },
-        {
-          icon: EDIT_SVG,
-          label: isLesson ? "تعديل الدرس" : "تعديل الامتحان",
-          onClick: () => {
-            window.location.href = isLesson
-              ? `/create-lesson?edit=${encodeURIComponent(targetId)}`
-              : `create-quiz?edit=${encodeURIComponent(targetId)}`;
-          },
-        },
-      ]),
-    );
-  } else if (!isVideo) {
-    contextMenuEl.appendChild(createMenuItem(rename.icon, rename.label, rename.onClick));
-  }
-
-  if (targetType !== "course") {
-    const moveItems = [{ icon: MOVE_TO_SVG, label: "نقل إلى", onClick: () => openMoveToDialog([targetId]) }];
-    if (currentFolderId !== null) {
-      moveItems.push({ icon: MOVE_TO_SVG, label: "نقل إلى الخارج", onClick: () => moveItemOutOfFolder(targetId) });
-    }
-    if (moveItems.length > 1) {
-      contextMenuEl.appendChild(createSubmenuItem(MOVE_TO_SVG, "نقل", moveItems));
-    } else {
-      contextMenuEl.appendChild(createMenuItem(moveItems[0].icon, moveItems[0].label, moveItems[0].onClick));
-    }
-  }
-
-  if (targetType === "folder" || targetType === "course") {
-    contextMenuEl.appendChild(
-      createMenuItem(INFO_SVG, targetType === "course" ? "معلومات المادة" : "معلومات المجلد", async () => {
-        const { showLocalFolderInfoModal } = await import("./folder-info-modal.js");
-        showLocalFolderInfoModal(targetId);
-      }),
-    );
-  }
-
-  contextMenuEl.appendChild(
-    createMenuItem(ASK_AI_SVG, "اسأل الباشـمبصمج", async () => {
-      const { openAIAgentWithAttachment, resolveUserItemAttachment } = await import(
-        "../../components/ai-agent/ai-agent-attach-launcher.js"
-      );
-      const attachment = resolveUserItemAttachment(targetId);
-      if (attachment) openAIAgentWithAttachment(attachment);
-    }),
-  );
-
-  // Per-item "upload to platform" (admin) — pushes this course/folder with
-  // all nested contents to the DB. Distinct from the global "استيراد مجلد من
-  // جهازك", which imports FROM the local filesystem.
-  if (isAdminAuthenticated() && (targetType === "course" || targetType === "folder")) {
-    const label = targetType === "course" ? "رفع المادة إلى المنصة" : "رفع المجلد إلى المنصة";
-    contextMenuEl.appendChild(createMenuItem(UPLOAD_FOLDER_SVG, label, () => uploadItemToPlatform(targetType, targetId)));
-  }
-
-  const divider = document.createElement("div");
-  divider.style.cssText = "border-top: 1px solid var(--color-border); margin: 4px 0;";
-  contextMenuEl.appendChild(divider);
-  contextMenuEl.appendChild(createMenuItem(DELETE_SVG, "حذف", () => deleteFolder(targetId), true));
 }
 
 /** Global commands: shown only when right-clicking empty space. */
@@ -1255,7 +1153,7 @@ function createMenuItem(iconSvg, label, onClick, isDanger = false, disabledReaso
  * @param {"course"|"folder"} type
  * @param {string} itemId
  */
-function uploadItemToPlatform(type, itemId) {
+export function uploadItemToPlatform(type, itemId) {
   const userContent = readUserContent();
   const item = userContent.find((q) => (q.id || q.meta?.id) === itemId);
   if (!item) return;

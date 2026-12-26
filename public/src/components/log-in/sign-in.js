@@ -2,10 +2,10 @@
 //   sign-in-markup.js  the dialog HTML
 //   sign-in-dialog.js  the behaviour (OTP / OAuth, account switching, admin requests)
 //   sign-in.css        the styles
-import { openSignInDialog, initSignInDialog } from "./sign-in-dialog.js";
+import { openSignInDialog, initSignInDialog, openAdminRequestForm } from "./sign-in-dialog.js";
 import { dialogMarkup } from "./sign-in-markup.js";
 
-export { openSignInDialog, initSignInDialog };
+export { openSignInDialog, initSignInDialog, openAdminRequestForm };
 
 const modalStyles = "src/components/log-in/sign-in.css";
 

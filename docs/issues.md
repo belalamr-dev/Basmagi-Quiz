@@ -5,36 +5,33 @@
 
 Issues in here have to be studies and tested well, then turned into a plan, before actually implementing it.
 
+---
+
 ## Patches
 
 *No issues found for now.*
 
+---
+
 ## New Features
 
-### AI Agent
-* ai-agent-chat.js is very large. Splitting tool dispatch out of it would be a natural first step, alongside the registry.
+### Surprise redeign before the final
 
-### `/my-content` Page "محتواي"
-* Admins get the "رفع لقاعدة البيانات" button on Quizzes, Lessons, & Notebooks. "رفع المجلد إلى المنصة" on folders, and "رفع المادة إلى المنصة" on Courses. 
-    * Is it good to change the labeling to make more since?
-    * Could we also show them for normal users and make them lead to the "طلب انضمام كمشرف" form?
-* There are 2 different menus, i.e., the "#userContentContextMenu", and the ".item-dropdown-menu". And each can sometimes have buttons that the other doesn't. I don't know is that the best practise or not.
+I want to design something special on the home page before the final exams, since it's about to start, which means the platform will get alot of visits.
 
+Here is what I'm thinking of:
+* A 3d Object in the main page that is inspired by the favicon of the platform, which is a bulb with a question mark inside, meaning it actually works well with final exams. But I need to design the 3d element separatly and test many of them.
 
-### Sidebar
-The sidebar has 3 pinned items (i.e., `/docs`, `/settings`, and the install app button). Which are important so they should be pinned, but making 3 items pinned takes so much space on desktops and specially on phones.
-* Replace them with 1 pinned item only, hovering or clicking it opens a menu that shows the 3 items.
-* **The `/docs` Item**:
-    * It should have a submenu.
-    * Pressing the `/docs` item itself opens `/docs`.
-    * While hovering it or pressing the arrow on it opens the submenu of the document pages.
+### Docs Submenu in the sidebar
+* **Docs submenu**: Item don't have any hover effect, standing on one gives no indication. Don't add a slow transition, make everything quick.
+* **«المزيد» on phones**: 
+    * `#sideMenuMobileAdminSignIn` should have a cofirmation on phones, since the «المزيد» will be clicked alot, users could press that button by mistake. 
+    * The cancel button on phones `aria-label="إغلاق"` should also have a hover effect, and be quick, too.
+    * The `more-docs-toggle` should change direction on phones when it's open/closed.
 
 ### Documents Pages
 `basmagi-quiz.vercel.app/docs` and the others.
 
-* **Top Bar**: 
-    * Implement a top bar for the document pages instead of inserting their links into the sidebar.
-    * The top bar should be the style of the top bar of `apple.com`, it should hold the links of all docs, and important sections within docs.
 * **Testimonials**: Add a short testimonial or review in the `/about` page.
 * **Make all the docs measurable (Suggestion)**: We already have an analytics beacon, so add one event for "copied MCP URL" and one for "opened My Content from a draft link". That tells us whether people finish setup. A "Was this helpful?" thumbs row per section would also show which steps confuse people.
 * **Measure what works**: We already have cookieless analytics. Tagging the entry points (sidebar, sign-in, upload wizard, toast, empty state) with a ?from= value would show which one actually brings people to the guides. Then you can drop the ones nobody uses instead of guessing.
@@ -49,4 +46,8 @@ Think of a new way to download quizzes and lessons, maybe through canva.
 
 ### Remaining Tech Debt & Hardening
 * **Expand distributed rate limiting**: Code migration to `isRateLimitedAsync(...)` is complete across all endpoints (`auth.js`, `admin.js`, `college-quiz.js`, `_analytics.js`, `_studentActions.js`, `user-profile.js`, `ai-agent/chat.js`). Remaining step: enable `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in production. See `.env.example` to know what is remaining.
-* **Split large monolith files**: Gradually break down `create-quiz.js`, `create-lesson.js`, `ai-agent.css`, `export-to-quiz.js`, and `quiz.js` into focused modules.
+
+---
+
+## Code Quality
+**Split large monolith files**: Gradually break down `create-quiz.js`, `create-lesson.js`, `ai-agent.css`, `ai-agent-chat.js`, `export-to-quiz.js`, and `quiz.js` into focused modules.
